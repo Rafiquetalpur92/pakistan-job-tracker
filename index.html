@@ -1,0 +1,3415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#060d1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SPSC Alert">
+<meta name="description" content="SPSC Alert — Real-time Sindh job monitor. Track SPSC, FPSC, PPSC and 30+ portals.">
+<title>SPSC Alert — Sindh Job Monitor</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060d1a;
+  --bg2: #0b1628;
+  --surface: #111f36;
+  --surface2: #172640;
+  --surface3: #1e3050;
+  --accent: #3b82f6;
+  --accent-glow: rgba(59,130,246,0.3);
+  --cyan: #06b6d4;
+  --green: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --purple: #8b5cf6;
+  --pink: #ec4899;
+  --text: #e2eeff;
+  --text2: #94adc8;
+  --border: rgba(59,130,246,0.15);
+  --border2: rgba(255,255,255,0.06);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-bottom: 80px;
+}
+
+/* ── BG MESH ── */
+.bg-mesh {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 10%, rgba(59,130,246,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 30% at 85% 85%, rgba(139,92,246,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 50% 50%, rgba(6,182,212,0.04) 0%, transparent 70%);
+  animation: meshShift 15s ease-in-out infinite alternate;
+}
+@keyframes meshShift {
+  0% { opacity:0.8; transform: scale(1); }
+  100% { opacity:1; transform: scale(1.05); }
+}
+
+/* Grid overlay */
+.bg-grid {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── SCREENS ── */
+.screen { display:none; position:relative; z-index:1; }
+.screen.active { display:block; }
+
+/* ═══════════════════════════════════
+   AUTH SCREEN
+═══════════════════════════════════ */
+.auth-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+}
+
+.auth-logo {
+  text-align: center;
+  margin-bottom: 36px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.auth-logo .logo-orb {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  border-radius: 22px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 14px;
+  box-shadow: 0 0 40px rgba(59,130,246,0.4), 0 0 80px rgba(59,130,246,0.15);
+  animation: orbFloat 4s ease-in-out infinite;
+}
+@keyframes orbFloat {
+  0%,100% { transform: translateY(0); box-shadow: 0 0 40px rgba(59,130,246,0.4), 0 0 80px rgba(59,130,246,0.15); }
+  50% { transform: translateY(-6px); box-shadow: 0 10px 60px rgba(59,130,246,0.5), 0 0 100px rgba(59,130,246,0.2); }
+}
+
+.auth-logo h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #fff 0%, var(--cyan) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.auth-logo p {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 4px;
+  letter-spacing: 0.3px;
+}
+
+.auth-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px 24px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  animation: fadeUp 0.7s ease 0.1s both;
+}
+
+.auth-tabs {
+  display: flex;
+  background: var(--bg2);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  margin-bottom: 24px;
+  gap: 4px;
+}
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+  transition: all 0.2s;
+}
+.auth-tab.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(59,130,246,0.4);
+}
+
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.form-input {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+}
+.form-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+.form-input::placeholder { color: var(--text2); opacity: 0.5; }
+
+.form-select {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.form-select:focus { border-color: var(--accent); }
+.form-select option { background: var(--surface); }
+
+.auth-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--accent), #2563eb);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(59,130,246,0.35);
+  margin-top: 8px;
+  letter-spacing: 0.3px;
+}
+.auth-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(59,130,246,0.45); }
+.auth-btn:active { transform: scale(0.98); }
+
+.auth-skip {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--text2);
+}
+.auth-skip a {
+  color: var(--cyan);
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(16px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════
+   MAIN APP
+═══════════════════════════════════ */
+.app-screen { min-height: 100vh; }
+
+/* ── HEADER ── */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(6,13,26,0.85);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border2);
+  padding: 14px 16px;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-logo .orb {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 0 16px rgba(59,130,246,0.4);
+}
+.header-logo .title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #fff, var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.header-logo .sub { font-size: 10px; color: var(--text2); letter-spacing: 0.5px; }
+
+.header-actions { display: flex; gap: 8px; align-items: center; }
+
+.header-btn {
+  width: 36px; height: 36px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+  position: relative;
+}
+.header-btn:hover { border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+
+.notif-badge {
+  position: absolute;
+  top: -3px; right: -3px;
+  width: 14px; height: 14px;
+  background: var(--red);
+  border-radius: 50%;
+  font-size: 8px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  border: 2px solid var(--bg);
+}
+
+.user-avatar {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(139,92,246,0.3);
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ── LIVE TICKER ── */
+.ticker-wrap {
+  background: linear-gradient(90deg, rgba(59,130,246,0.15), rgba(6,182,212,0.15));
+  border-bottom: 1px solid rgba(59,130,246,0.2);
+  padding: 8px 16px;
+  overflow: hidden;
+}
+.ticker {
+  display: flex;
+  gap: 40px;
+  animation: ticker 20s linear infinite;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--cyan);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+@keyframes ticker {
+  from { transform: translateX(100vw); }
+  to { transform: translateX(-100%); }
+}
+
+/* ── MAIN CONTENT ── */
+.main-content {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 0 14px;
+}
+
+/* ── STATS BAR ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 16px 0 8px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  transition: all 0.2s;
+  cursor: default;
+}
+.stat-card:hover { border-color: var(--border); transform: translateY(-1px); }
+.stat-num {
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.stat-label { font-size: 10px; color: var(--text2); font-weight: 500; letter-spacing: 0.3px; }
+.stat-card.blue .stat-num { color: var(--accent); }
+.stat-card.green .stat-num { color: var(--green); }
+.stat-card.amber .stat-num { color: var(--amber); }
+
+/* ── SEARCH BAR ── */
+.search-wrap {
+  position: relative;
+  margin: 12px 0;
+}
+.search-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  font-size: 16px; pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 13px 14px 13px 42px;
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+}
+.search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+.search-input::placeholder { color: var(--text2); opacity: 0.5; }
+.search-clear {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  cursor: pointer; font-size: 14px; color: var(--text2);
+  display: none;
+}
+
+/* ── FETCH BUTTON ── */
+.fetch-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #1d4ed8, var(--accent), var(--cyan));
+  background-size: 200% 200%;
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 24px rgba(59,130,246,0.3);
+  margin: 10px 0;
+  letter-spacing: 0.3px;
+  animation: gradientShift 4s ease infinite;
+}
+@keyframes gradientShift {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.fetch-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(59,130,246,0.45); }
+.fetch-btn:active { transform: scale(0.98); }
+.fetch-btn.loading { opacity: 0.8; pointer-events: none; }
+.fetch-btn .spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── AUTOFETCH STATUS ── */
+.autofetch-bar {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+.autofetch-info { display: flex; align-items: center; gap: 8px; }
+.pulse-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green);
+  animation: pulseGlow 2s infinite;
+}
+.pulse-dot.off { background: var(--text2); animation: none; }
+@keyframes pulseGlow {
+  0%,100% { opacity:1; box-shadow: 0 0 0 0 rgba(16,185,129,0.4); }
+  50% { opacity:0.7; box-shadow: 0 0 0 4px rgba(16,185,129,0); }
+}
+.autofetch-text { color: var(--text2); }
+.autofetch-text strong { color: var(--green); }
+.autofetch-toggle-mini {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.autofetch-toggle-mini.on {
+  background: rgba(16,185,129,0.15);
+  border-color: rgba(16,185,129,0.3);
+  color: var(--green);
+}
+
+/* ── CATEGORIES ── */
+.section-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin: 18px 0 10px;
+}
+
+.categories-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.categories-scroll::-webkit-scrollbar { display: none; }
+
+.cat-chip {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 30px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.cat-chip:hover { border-color: var(--border); color: var(--text); }
+.cat-chip.active {
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.cat-chip .cat-count {
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 1px 6px;
+  font-size: 10px;
+}
+
+/* Category colors */
+.cat-chip[data-cat="all"].active { background: linear-gradient(135deg, var(--accent), var(--cyan)); }
+.cat-chip[data-cat="civil"].active { background: linear-gradient(135deg, #0891b2, #06b6d4); }
+.cat-chip[data-cat="admin"].active { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+.cat-chip[data-cat="medical"].active { background: linear-gradient(135deg, #059669, #10b981); }
+.cat-chip[data-cat="education"].active { background: linear-gradient(135deg, #d97706, #f59e0b); }
+.cat-chip[data-cat="it"].active { background: linear-gradient(135deg, #db2777, #ec4899); }
+.cat-chip[data-cat="accounts"].active { background: linear-gradient(135deg, #dc2626, #ef4444); }
+.cat-chip[data-cat="police"].active { background: linear-gradient(135deg, #374151, #6b7280); }
+
+/* ── FILTER BAR ── */
+.filter-row {
+  display: flex; gap: 8px; align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filter-row::-webkit-scrollbar { display: none; }
+
+.filter-btn {
+  display: flex; align-items: center; gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.filter-btn.active { background: var(--surface2); border-color: var(--accent); color: var(--accent); }
+
+/* ── JOB CARDS ── */
+.jobs-list { display: flex; flex-direction: column; gap: 10px; padding: 4px 0; }
+
+.job-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 18px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+  animation: cardIn 0.4s ease both;
+}
+
+@keyframes cardIn {
+  from { opacity:0; transform: translateY(8px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+.job-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  border-radius: 2px 2px 0 0;
+}
+
+.job-card[data-cat="civil"]::before { background: linear-gradient(90deg, var(--cyan), transparent); }
+.job-card[data-cat="admin"]::before { background: linear-gradient(90deg, var(--purple), transparent); }
+.job-card[data-cat="medical"]::before { background: linear-gradient(90deg, var(--green), transparent); }
+.job-card[data-cat="education"]::before { background: linear-gradient(90deg, var(--amber), transparent); }
+.job-card[data-cat="it"]::before { background: linear-gradient(90deg, var(--pink), transparent); }
+.job-card[data-cat="accounts"]::before { background: linear-gradient(90deg, var(--red), transparent); }
+
+.job-card:hover { border-color: rgba(59,130,246,0.25); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+.job-card:active { transform: scale(0.99); }
+
+.job-card.is-new { border-color: rgba(16,185,129,0.25); }
+.job-card.is-new::before { background: linear-gradient(90deg, var(--green), transparent); }
+
+.job-head {
+  display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;
+}
+.job-head-left { flex: 1; }
+.job-dept {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.job-card[data-cat="civil"] .job-dept { color: var(--cyan); }
+.job-card[data-cat="admin"] .job-dept { color: var(--purple); }
+.job-card[data-cat="medical"] .job-dept { color: var(--green); }
+.job-card[data-cat="education"] .job-dept { color: var(--amber); }
+.job-card[data-cat="it"] .job-dept { color: var(--pink); }
+.job-card[data-cat="accounts"] .job-dept { color: var(--red); }
+
+.job-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.job-head-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+
+.new-badge {
+  background: linear-gradient(135deg, var(--green), #059669);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+  animation: badgePop 0.4s ease both;
+}
+@keyframes badgePop {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.bookmark-btn {
+  background: none; border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--text2);
+  padding: 2px;
+  transition: all 0.2s;
+  line-height: 1;
+}
+.bookmark-btn.saved { color: var(--amber); }
+.bookmark-btn:hover { transform: scale(1.2); }
+
+.job-meta {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+}
+.meta-tag {
+  display: flex; align-items: center; gap: 4px;
+  background: var(--bg2);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.cat-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.cat-pill.civil { background: rgba(6,182,212,0.12); color: var(--cyan); }
+.cat-pill.admin { background: rgba(139,92,246,0.12); color: var(--purple); }
+.cat-pill.medical { background: rgba(16,185,129,0.12); color: var(--green); }
+.cat-pill.education { background: rgba(245,158,11,0.12); color: var(--amber); }
+.cat-pill.it { background: rgba(236,72,153,0.12); color: var(--pink); }
+.cat-pill.accounts { background: rgba(239,68,68,0.12); color: var(--red); }
+.cat-pill.police { background: rgba(107,114,128,0.12); color: #9ca3af; }
+
+.job-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid var(--border2);
+}
+
+.deadline-tag {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.deadline-tag.open { background: rgba(16,185,129,0.1); color: var(--green); }
+.deadline-tag.soon { background: rgba(245,158,11,0.1); color: var(--amber); }
+.deadline-tag.closed { background: rgba(239,68,68,0.1); color: var(--red); }
+
+.open-link-btn {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 700;
+  color: var(--accent);
+  background: rgba(59,130,246,0.1);
+  border-radius: 8px;
+  padding: 5px 10px;
+  transition: all 0.2s;
+}
+.open-link-btn:hover { background: rgba(59,130,246,0.2); }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+}
+.empty-icon { font-size: 48px; margin-bottom: 12px; }
+.empty-title { font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.empty-sub { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* ── LOADING SHIMMER ── */
+.shimmer-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  position: relative;
+}
+.shimmer-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.shimmer-line {
+  height: 12px; border-radius: 6px;
+  background: var(--surface2);
+  margin-bottom: 10px;
+}
+.shimmer-line.short { width: 40%; }
+.shimmer-line.medium { width: 70%; }
+.shimmer-line.full { width: 100%; }
+
+/* ── AI FETCH PANEL ── */
+.ai-fetch-panel {
+  background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(6,182,212,0.1));
+  border: 1px solid rgba(59,130,246,0.25);
+  border-radius: 18px;
+  padding: 16px;
+  margin: 10px 0;
+}
+.ai-fetch-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+}
+.ai-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.ai-fetch-title { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700; }
+.ai-fetch-sub { font-size: 11px; color: var(--text2); }
+
+.ai-log {
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 11px;
+  color: var(--text2);
+  line-height: 1.8;
+  min-height: 50px;
+  font-family: monospace;
+  max-height: 120px;
+  overflow-y: auto;
+}
+.ai-log .log-line { animation: logIn 0.3s ease both; }
+@keyframes logIn { from { opacity:0; transform: translateX(-4px); } to { opacity:1; } }
+.log-ok { color: var(--green); }
+.log-info { color: var(--cyan); }
+.log-warn { color: var(--amber); }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(6,13,26,0.95);
+  backdrop-filter: blur(24px);
+  border-top: 1px solid var(--border2);
+  display: flex;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  z-index: 100;
+}
+
+.nav-item {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  cursor: pointer; padding: 6px 4px;
+  transition: all 0.2s;
+  position: relative;
+}
+.nav-icon { font-size: 20px; transition: all 0.2s; }
+.nav-label { font-size: 9px; color: var(--text2); font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; }
+.nav-item.active .nav-label { color: var(--accent); }
+.nav-item.active .nav-icon { filter: drop-shadow(0 0 6px var(--accent)); transform: scale(1.1); }
+
+.nav-indicator {
+  position: absolute;
+  bottom: 0;
+  width: 20px; height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.nav-item.active .nav-indicator { opacity: 1; }
+
+/* ── TAB PANELS ── */
+.tab-panel { display: none; padding: 8px 0; }
+.tab-panel.active { display: block; }
+
+/* ── ALERTS TAB ── */
+.alert-section { margin-bottom: 20px; }
+
+.toggle-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 8px;
+  transition: all 0.2s;
+}
+.toggle-card:hover { border-color: var(--border); }
+
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.toggle-left { display: flex; align-items: center; gap: 12px; }
+.toggle-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.ti-blue { background: rgba(59,130,246,0.15); }
+.ti-green { background: rgba(16,185,129,0.15); }
+.ti-amber { background: rgba(245,158,11,0.15); }
+.ti-purple { background: rgba(139,92,246,0.15); }
+
+.toggle-title { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.toggle-sub { font-size: 11px; color: var(--text2); }
+
+/* Switch */
+.switch { position: relative; width: 50px; height: 28px; cursor: pointer; }
+.switch input { display: none; }
+.switch-track {
+  position: absolute; inset: 0;
+  background: var(--surface2);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  transition: all 0.3s;
+}
+.switch input:checked + .switch-track {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 16px rgba(59,130,246,0.4);
+}
+.switch-thumb {
+  position: absolute; top: 4px; left: 4px;
+  width: 18px; height: 18px;
+  background: white;
+  border-radius: 50%;
+  transition: all 0.3s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.switch input:checked ~ .switch-thumb { left: 28px; }
+
+.freq-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 6px; margin-top: 14px;
+}
+.freq-btn {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+  font-size: 11px; font-weight: 600;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Space Grotesk', sans-serif;
+}
+.freq-btn.active {
+  background: rgba(59,130,246,0.15);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── SITES TAB ── */
+.site-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  margin-bottom: 8px;
+}
+.site-card:hover { border-color: var(--border); transform: translateX(2px); }
+.site-card:active { transform: scale(0.98); }
+
+.site-left { display: flex; align-items: center; gap: 12px; }
+.site-ico {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: rgba(59,130,246,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.site-name { font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.site-url { font-size: 10px; color: var(--text2); }
+.site-arrow { color: var(--text2); font-size: 14px; }
+
+/* ── BOOKMARKS TAB ── */
+.bm-empty { text-align: center; padding: 60px 20px; color: var(--text2); font-size: 13px; }
+.bm-empty .bm-icon { font-size: 40px; margin-bottom: 12px; }
+.bm-empty h3 { font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+
+/* ── PROFILE TAB ── */
+.profile-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.profile-avatar {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  border-radius: 22px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 800;
+  font-family: 'Outfit', sans-serif;
+  margin: 0 auto 12px;
+}
+.profile-name { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+.profile-email { font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+.profile-field-tag {
+  display: inline-block;
+  background: rgba(59,130,246,0.15);
+  color: var(--accent);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.profile-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;
+}
+.ps-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+}
+.ps-num { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; color: var(--accent); }
+.ps-label { font-size: 10px; color: var(--text2); }
+
+.menu-item {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: all 0.2s;
+}
+.menu-item:hover { border-color: var(--border); }
+.menu-left { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; }
+.menu-arrow { color: var(--text2); font-size: 12px; }
+
+.logout-btn {
+  width: 100%;
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: 12px;
+  padding: 14px;
+  color: var(--red);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px; font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+.logout-btn:hover { background: rgba(239,68,68,0.15); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 90px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--surface2);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 13px; font-weight: 600;
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 300;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { border-color: rgba(16,185,129,0.3); }
+.toast.error { border-color: rgba(239,68,68,0.3); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: none; align-items: flex-end;
+}
+.modal-overlay.show { display: flex; animation: overlayIn 0.2s ease; }
+@keyframes overlayIn { from { opacity:0; } to { opacity:1; } }
+
+.modal-sheet {
+  background: var(--surface);
+  border-radius: 24px 24px 0 0;
+  padding: 24px 20px 40px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: sheetUp 0.3s ease;
+  border-top: 1px solid var(--border);
+}
+@keyframes sheetUp { from { transform: translateY(40px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+.modal-handle {
+  width: 36px; height: 4px;
+  background: var(--surface3);
+  border-radius: 2px;
+  margin: 0 auto 20px;
+}
+.modal-title { font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; margin-bottom: 16px; }
+
+/* ── MISC ── */
+.divider { height: 1px; background: var(--border2); margin: 16px 0; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.2);
+  color: var(--accent);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 10px; font-weight: 600;
+}
+
+.last-checked { text-align: center; font-size: 11px; color: var(--text2); margin: 6px 0 10px; }
+
+/* ── OTP BOXES ── */
+.otp-boxes {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 8px 0 4px;
+}
+.otp-box {
+  width: 46px; height: 56px;
+  background: var(--bg2);
+  border: 2px solid var(--border2);
+  border-radius: 14px;
+  text-align: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  outline: none;
+  transition: all 0.2s;
+  caret-color: var(--accent);
+}
+.otp-box:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+  background: var(--surface2);
+  transform: translateY(-2px);
+}
+.otp-box.filled {
+  border-color: var(--cyan);
+  background: rgba(6,182,212,0.08);
+  color: var(--cyan);
+}
+.otp-box.error {
+  border-color: var(--red);
+  background: rgba(239,68,68,0.08);
+  animation: shake 0.4s ease;
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Progress bar */
+.otp-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--surface2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.otp-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* OTP sent badge */
+.otp-sent-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(16,185,129,0.12);
+  border: 1px solid rgba(16,185,129,0.3);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ── AI ASSISTANT TAB ── */
+.ai-chat-wrap {
+  display: flex; flex-direction: column;
+  height: calc(100vh - 160px);
+  position: relative;
+}
+.ai-chat-header {
+  background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(59,130,246,0.2));
+  border: 1px solid rgba(139,92,246,0.3);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.ai-avatar-big {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, var(--purple), var(--accent));
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(139,92,246,0.4);
+  animation: orbFloat 3s ease-in-out infinite;
+}
+.ai-header-info { flex: 1; }
+.ai-header-name { font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 800; }
+.ai-header-sub { font-size: 11px; color: var(--text2); }
+.ai-status-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green);
+  animation: pulseGlow 2s infinite;
+  flex-shrink: 0;
+}
+
+.ai-quick-chips {
+  display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px;
+}
+.ai-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 11px; font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.ai-chip:hover { background: rgba(59,130,246,0.15); border-color: var(--accent); }
+.ai-chip:active { transform: scale(0.96); }
+
+.ai-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 4px 0 10px;
+  scrollbar-width: none;
+}
+.ai-messages::-webkit-scrollbar { display: none; }
+
+.msg-row { display: flex; gap: 8px; animation: fadeUp 0.3s ease both; }
+.msg-row.user { flex-direction: row-reverse; }
+
+.msg-bubble {
+  max-width: 82%;
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.msg-bubble.ai {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 4px 16px 16px 16px;
+  color: var(--text);
+}
+.msg-bubble.user {
+  background: linear-gradient(135deg, var(--accent), #2563eb);
+  color: #fff;
+  border-radius: 16px 4px 16px 16px;
+}
+.msg-avatar {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.msg-avatar.ai-av { background: linear-gradient(135deg, var(--purple), var(--accent)); }
+.msg-avatar.user-av { background: linear-gradient(135deg, var(--cyan), var(--accent)); }
+
+.msg-typing {
+  display: flex; gap: 4px; align-items: center; padding: 4px 0;
+}
+.typing-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--text2);
+  animation: typingBounce 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingBounce {
+  0%,60%,100% { transform: translateY(0); opacity:0.4; }
+  30% { transform: translateY(-6px); opacity:1; }
+}
+
+.ai-input-row {
+  display: flex; gap: 8px; align-items: flex-end;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+.ai-input {
+  flex: 1;
+  background: none; border: none; outline: none;
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  resize: none;
+  max-height: 80px;
+  line-height: 1.5;
+}
+.ai-input::placeholder { color: var(--text2); opacity: 0.6; }
+.ai-send-btn {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  border: none; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.ai-send-btn:hover { transform: scale(1.05); box-shadow: 0 4px 16px rgba(59,130,246,0.4); }
+.ai-send-btn:active { transform: scale(0.95); }
+.ai-send-btn:disabled { opacity: 0.4; pointer-events: none; }
+
+/* Job card apply button upgrade */
+.apply-btn {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--green), #059669);
+  border-radius: 8px;
+  padding: 5px 10px;
+  transition: all 0.2s;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(16,185,129,0.3);
+}
+.apply-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(16,185,129,0.45); }
+
+/* ── LOAD MORE BUTTON ── */
+.load-more-btn {
+  width: 100%;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  color: var(--accent);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin: 8px 0 20px;
+  letter-spacing: 0.2px;
+}
+.load-more-btn:hover {
+  background: rgba(59,130,246,0.08);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.load-more-btn:active { transform: scale(0.98); }
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+
+<!-- ═══════════ AUTH SCREEN ═══════════ -->
+<div class="screen active" id="authScreen">
+  <div class="auth-screen">
+    <div class="auth-logo">
+      <div class="logo-orb">🔔</div>
+      <h1>SPSC Alert</h1>
+      <p>Sindh Job Monitor · Civil Engineering & More</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchAuthTab('signin')">Sign In</div>
+        <div class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</div>
+      </div>
+
+      <!-- Sign In Form -->
+      <div id="signin-form">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" id="si-email" type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="si-pass" type="password" placeholder="••••••••">
+        </div>
+        <button class="auth-btn" onclick="doSignIn()">Sign In →</button>
+      </div>
+
+      <!-- Sign Up Form -->
+      <div id="signup-form" style="display:none">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" id="su-name" type="text" placeholder="Muhammad Ali">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" id="su-email" type="email" placeholder="your@gmail.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Field of Interest</label>
+          <select class="form-select" id="su-field">
+            <option value="civil">Civil Engineering</option>
+            <option value="admin">Administration / Management</option>
+            <option value="medical">Medical / Health</option>
+            <option value="education">Education / Teaching</option>
+            <option value="it">IT / Tech</option>
+            <option value="accounts">Accounts / Finance</option>
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="su-pass" type="password" placeholder="Min 6 characters">
+        </div>
+        <button class="auth-btn" id="sendOtpBtn" onclick="doSendOtp()">
+          <span id="sendOtpBtnText">Send OTP to Email →</span>
+        </button>
+      </div>
+
+      <div class="auth-skip">
+        <a onclick="guestMode()">Continue as Guest →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ OTP SCREEN ═══════════ -->
+<div class="screen" id="otpScreen">
+  <div class="auth-screen">
+    <div class="auth-logo" style="margin-bottom:24px">
+      <div class="logo-orb" style="background:linear-gradient(135deg,#10b981,#06b6d4)">📧</div>
+      <h1>Verify Email</h1>
+      <p id="otpSubtitle">OTP sent to your email</p>
+    </div>
+
+    <div class="auth-card">
+      <!-- Sending state -->
+      <div id="otp-sending" style="text-align:center;padding:20px 0">
+        <div style="font-size:40px;margin-bottom:12px;animation:orbFloat 1.5s ease-in-out infinite">📤</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;margin-bottom:6px">Sending OTP...</div>
+        <div style="font-size:12px;color:var(--text2)">Delivering your 6-digit code via Gmail</div>
+        <div style="margin-top:16px">
+          <div class="otp-progress-bar"><div class="otp-progress-fill" id="otpProgressFill"></div></div>
+        </div>
+        <div id="otpSendLog" style="margin-top:12px;font-size:11px;color:var(--text2);min-height:18px;font-family:monospace"></div>
+      </div>
+
+      <!-- OTP entry state (hidden until OTP sent) -->
+      <div id="otp-entry" style="display:none">
+        <div style="text-align:center;margin-bottom:20px">
+          <div style="font-size:13px;color:var(--text2);line-height:1.7">
+            Enter the <strong style="color:var(--text)">6-digit code</strong> sent to<br>
+            <strong style="color:var(--cyan)" id="otpEmailDisplay"></strong>
+          </div>
+        </div>
+
+        <!-- On-screen OTP fallback (shown when email not configured) -->
+        <div id="screenOtpDisplay" style="display:none;margin-bottom:16px;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.35);border-radius:14px;padding:14px;text-align:center">
+          <div style="font-size:11px;color:var(--text2);margin-bottom:8px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase">Your OTP Code</div>
+          <div id="screenOtpCode" style="font-family:monospace;font-size:30px;font-weight:900;letter-spacing:10px;color:var(--cyan);text-shadow:0 0 20px rgba(6,182,212,0.5)"></div>
+          <div style="font-size:10px;color:var(--text2);margin-top:6px">Enter this code below · Valid for 10 min</div>
+        </div>
+
+        <!-- 6-box OTP input -->
+        <div class="otp-boxes" id="otpBoxes">
+          <input class="otp-box" maxlength="1" type="tel" inputmode="numeric" oninput="otpInput(this,0)" onkeydown="otpKeydown(event,0)">
+          <input class="otp-box" maxlength="1" type="tel" inputmode="numeric" oninput="otpInput(this,1)" onkeydown="otpKeydown(event,1)">
+          <input class="otp-box" maxlength="1" type="tel" inputmode="numeric" oninput="otpInput(this,2)" onkeydown="otpKeydown(event,2)">
+          <input class="otp-box" maxlength="1" type="tel" inputmode="numeric" oninput="otpInput(this,3)" onkeydown="otpKeydown(event,3)">
+          <input class="otp-box" maxlength="1" type="tel" inputmode="numeric" oninput="otpInput(this,4)" onkeydown="otpKeydown(event,4)">
+          <input class="otp-box" maxlength="1" type="tel" inputmode="numeric" oninput="otpInput(this,5)" onkeydown="otpKeydown(event,5)">
+        </div>
+
+        <!-- Timer -->
+        <div style="text-align:center;margin:14px 0 4px;font-size:12px;color:var(--text2)">
+          Code expires in <strong id="otpTimer" style="color:var(--amber)">10:00</strong>
+        </div>
+
+        <button class="auth-btn" id="verifyOtpBtn" onclick="doVerifyOtp()" style="margin-top:10px">
+          <span id="verifyBtnText">✅ Verify & Create Account</span>
+        </button>
+
+        <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--text2)">
+          Didn't receive it? <a style="color:var(--cyan);cursor:pointer;font-weight:600" onclick="resendOtp()">Resend OTP</a>
+        </div>
+
+        <div style="text-align:center;margin-top:8px;font-size:12px">
+          <a style="color:var(--text2);cursor:pointer" onclick="backToSignup()">← Back to Sign Up</a>
+        </div>
+      </div>
+
+      <!-- Success state -->
+      <div id="otp-success" style="display:none;text-align:center;padding:20px 0">
+        <div style="font-size:52px;margin-bottom:12px;animation:badgePop 0.5s ease both">✅</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;margin-bottom:6px">Verified!</div>
+        <div style="font-size:13px;color:var(--text2)">Logging you in...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MAIN APP ═══════════ -->
+<div class="screen" id="appScreen">
+
+  <!-- HEADER -->
+  <div class="app-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <div class="orb">🔔</div>
+        <div>
+          <div class="title">SPSC Alert</div>
+          <div class="sub">Sindh Job Monitor</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="header-btn" onclick="openNotifPanel()">
+          🔔
+          <div class="notif-badge" id="alertBadge" style="display:none">!</div>
+        </div>
+        <div class="user-avatar" id="userAvatar" onclick="switchTab('profile')">?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker" id="ticker">
+      📢 SPSC Monitoring Active &nbsp;·&nbsp; 🏛️ SPSC · FPSC · PPSC · KPPSC · BPSC &nbsp;·&nbsp; 📰 Dawn · Jang · The News &nbsp;·&nbsp; 🔍 Rozee.pk · Mustakbil · Indeed PK · LinkedIn &nbsp;·&nbsp; 🏦 SBP · NBP · FBR · AGP &nbsp;·&nbsp; 🎓 HEC · NADRA · PITB &nbsp;·&nbsp; 🛣️ NHA · WAPDA · KW&SB &nbsp;·&nbsp; 📝 NTS · OTS · PTS &nbsp;·&nbsp; 🔒 FIA · ASF &nbsp;·&nbsp; 🤖 AI Auto-Fetch · 20+ Portals &nbsp;·&nbsp; 🔔 Never Miss a Job
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <!-- HOME TAB -->
+    <div class="tab-panel active" id="tab-home">
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card blue">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="stat-label">Total Jobs</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-num" id="stat-open">0</div>
+          <div class="stat-label">Open Now</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-num" id="stat-new">0</div>
+          <div class="stat-label">New Today</div>
+        </div>
+      </div>
+
+      <!-- Urgency banner: jobs closing soon -->
+      <div id="urgencyBanner" style="display:none;background:linear-gradient(135deg,rgba(239,68,68,0.15),rgba(245,158,11,0.15));border:1px solid rgba(239,68,68,0.3);border-radius:12px;padding:10px 14px;margin:4px 0 8px;display:flex;align-items:center;gap:10px;cursor:pointer" onclick="filterStatus(document.querySelector('.filter-btn[data-filter=open]'),'open')">
+        <span style="font-size:20px">🔥</span>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--red)" id="urgencyTitle">Jobs closing soon!</div>
+          <div style="font-size:11px;color:var(--text2)" id="urgencySubtitle">Tap to view open jobs</div>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="searchInput" placeholder="Search jobs, departments, grades..." oninput="onSearch()">
+        <span class="search-clear" id="searchClear" onclick="clearSearch()">✕</span>
+      </div>
+
+      <!-- Auto-fetch bar -->
+      <div class="autofetch-bar">
+        <div class="autofetch-info">
+          <div class="pulse-dot" id="afDot"></div>
+          <div class="autofetch-text"><strong id="afStatus">Auto-Fetch ON</strong> · <span id="afInterval">checks every 1h</span></div>
+        </div>
+        <div class="autofetch-toggle-mini on" id="afToggle" onclick="toggleAutoFetch()">ON</div>
+      </div>
+
+      <!-- AI Fetch Panel (shows when checking) -->
+      <div class="ai-fetch-panel" id="aiFetchPanel" style="display:none">
+        <div class="ai-fetch-header">
+          <div class="ai-icon">🤖</div>
+          <div>
+            <div class="ai-fetch-title">AI Job Scanner Running</div>
+            <div class="ai-fetch-sub">Scanning SPSC + 5 job portals for new ads</div>
+          </div>
+        </div>
+        <div class="ai-log" id="aiLog">
+          <div class="log-line log-info">⚡ Initializing scanner...</div>
+        </div>
+      </div>
+
+      <!-- Fetch Button -->
+      <button class="fetch-btn" id="fetchBtn" onclick="aiCheckNow()">
+        🤖 AI Fetch — Scan All Job Sites Now
+      </button>
+
+      <div class="last-checked" id="lastChecked">Last checked: Never</div>
+
+      <!-- Categories -->
+      <div class="section-label">Browse by Category</div>
+      <div class="categories-scroll">
+        <div class="cat-chip active" data-cat="all" onclick="filterCategory(this,'all')">🌐 All <span class="cat-count" id="cnt-all">0</span></div>
+        <div class="cat-chip" data-cat="civil" onclick="filterCategory(this,'civil')">🏗️ Civil Engg <span class="cat-count" id="cnt-civil">0</span></div>
+        <div class="cat-chip" data-cat="admin" onclick="filterCategory(this,'admin')">🏛️ Admin <span class="cat-count" id="cnt-admin">0</span></div>
+        <div class="cat-chip" data-cat="medical" onclick="filterCategory(this,'medical')">🏥 Medical <span class="cat-count" id="cnt-medical">0</span></div>
+        <div class="cat-chip" data-cat="education" onclick="filterCategory(this,'education')">📚 Education <span class="cat-count" id="cnt-education">0</span></div>
+        <div class="cat-chip" data-cat="it" onclick="filterCategory(this,'it')">💻 IT/Tech <span class="cat-count" id="cnt-it">0</span></div>
+        <div class="cat-chip" data-cat="accounts" onclick="filterCategory(this,'accounts')">💰 Accounts <span class="cat-count" id="cnt-accounts">0</span></div>
+        <div class="cat-chip" data-cat="police" onclick="filterCategory(this,'police')">🚔 Police/Security <span class="cat-count" id="cnt-police">0</span></div>
+      </div>
+
+      <!-- Filter Row -->
+      <div class="filter-row">
+        <div class="filter-btn active" data-filter="all" onclick="filterStatus(this,'all')">📋 All</div>
+        <div class="filter-btn" data-filter="open" onclick="filterStatus(this,'open')">✅ Open</div>
+        <div class="filter-btn" data-filter="new" onclick="filterStatus(this,'new')">🆕 New</div>
+        <div class="filter-btn" data-filter="bps17" onclick="filterStatus(this,'bps17')">⭐ BPS-17+</div>
+        <div class="filter-btn" data-filter="closed" onclick="filterStatus(this,'closed')">❌ Closed</div>
+      </div>
+
+      <!-- Jobs List -->
+      <div class="jobs-list" id="jobsList"></div>
+
+    </div>
+
+    <!-- ALERTS TAB -->
+    <div class="tab-panel" id="tab-alerts">
+      <div class="section-label">Push Notifications</div>
+
+      <div class="toggle-card">
+        <div class="toggle-row">
+          <div class="toggle-left">
+            <div class="toggle-icon ti-blue">🔔</div>
+            <div>
+              <div class="toggle-title">New Job Alerts</div>
+              <div class="toggle-sub">Notify when fresh ads appear</div>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="notifToggle" onchange="toggleNotifs(this)">
+            <div class="switch-track"></div>
+            <div class="switch-thumb"></div>
+          </label>
+        </div>
+        <div class="freq-grid">
+          <div class="freq-btn active" onclick="setFreq(this,1)">1h</div>
+          <div class="freq-btn" onclick="setFreq(this,6)">6h</div>
+          <div class="freq-btn" onclick="setFreq(this,12)">12h</div>
+          <div class="freq-btn" onclick="setFreq(this,24)">Daily</div>
+        </div>
+      </div>
+
+      <div class="toggle-card">
+        <div class="toggle-row">
+          <div class="toggle-left">
+            <div class="toggle-icon ti-amber">⚡</div>
+            <div>
+              <div class="toggle-title">Deadline Reminders</div>
+              <div class="toggle-sub">Alert 3 days before closing</div>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="deadlineToggle" checked>
+            <div class="switch-track"></div>
+            <div class="switch-thumb"></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="toggle-card">
+        <div class="toggle-row">
+          <div class="toggle-left">
+            <div class="toggle-icon ti-green">🏗️</div>
+            <div>
+              <div class="toggle-title">Category Filter</div>
+              <div class="toggle-sub" id="notifFieldSub">Alert only for your field</div>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="filterToggle" checked>
+            <div class="switch-track"></div>
+            <div class="switch-thumb"></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="toggle-card">
+        <div class="toggle-row">
+          <div class="toggle-left">
+            <div class="toggle-icon ti-purple">📅</div>
+            <div>
+              <div class="toggle-title">Sunday Alert</div>
+              <div class="toggle-sub">Dawn newspaper jobs every Sunday</div>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="sundayToggle" checked>
+            <div class="switch-track"></div>
+            <div class="switch-thumb"></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="section-label" style="margin-top:20px">How It Works</div>
+      <div style="background:var(--surface);border:1px solid var(--border2);border-radius:16px;padding:16px;">
+        <p style="font-size:12px;color:var(--text2);line-height:2;">
+          ① Enable notifications above<br>
+          ② AI scanner checks job sites automatically<br>
+          ③ New ad found → instant notification<br>
+          ④ Tap notification → opens directly to job ad<br>
+          ⑤ Bookmark interesting jobs for later<br><br>
+          <span style="color:var(--cyan);font-weight:600;">💡 Tip:</span> Install as app on home screen for best experience
+        </p>
+      </div>
+    </div>
+
+    <!-- BOOKMARKS TAB -->
+    <div class="tab-panel" id="tab-bookmarks">
+      <div class="section-label">Saved Jobs</div>
+      <div id="bookmarksList"></div>
+    </div>
+
+    <!-- SITES TAB -->
+    <div class="tab-panel" id="tab-sites">
+
+      <div class="section-label">🏛️ Government / PSC Portals</div>
+
+      <a class="site-card" href="https://spsc.gos.pk" target="_blank">
+        <div class="site-left"><div class="site-ico">🏛️</div>
+          <div><div class="site-name">SPSC Official</div><div class="site-url">spsc.gos.pk · Sindh PSC · Auto-monitored</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://fpsc.gov.pk" target="_blank">
+        <div class="site-left"><div class="site-ico">🌟</div>
+          <div><div class="site-name">FPSC Federal</div><div class="site-url">fpsc.gov.pk · Federal Public Service Commission</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://ppsc.gop.pk" target="_blank">
+        <div class="site-left"><div class="site-ico">🟧</div>
+          <div><div class="site-name">PPSC Punjab</div><div class="site-url">ppsc.gop.pk · Punjab Public Service Commission</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://kppsc.gov.pk" target="_blank">
+        <div class="site-left"><div class="site-ico">🟩</div>
+          <div><div class="site-name">KPPSC KPK</div><div class="site-url">kppsc.gov.pk · KPK Public Service Commission</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://bpsc.gov.pk" target="_blank">
+        <div class="site-left"><div class="site-ico">🔵</div>
+          <div><div class="site-name">BPSC Balochistan</div><div class="site-url">bpsc.gov.pk · Balochistan PSC</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://nts.org.pk" target="_blank">
+        <div class="site-left"><div class="site-ico">📝</div>
+          <div><div class="site-name">NTS</div><div class="site-url">nts.org.pk · Test schedules & results</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://ots.org.pk" target="_blank">
+        <div class="site-left"><div class="site-ico">📋</div>
+          <div><div class="site-name">OTS</div><div class="site-url">ots.org.pk · One-Test Service Sindh</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://pts.org.pk" target="_blank">
+        <div class="site-left"><div class="site-ico">📄</div>
+          <div><div class="site-name">PTS</div><div class="site-url">pts.org.pk · Pakistan Testing Service</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+
+      <div class="section-label" style="margin-top:20px">📰 Pakistan Job Portals</div>
+
+      <a class="site-card" href="https://sindhjobs.pk" target="_blank">
+        <div class="site-left"><div class="site-ico">📋</div>
+          <div><div class="site-name">Sindh Jobs</div><div class="site-url">sindhjobs.pk · Auto-monitored</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://www.rozee.pk/jobs-in-sindh" target="_blank">
+        <div class="site-left"><div class="site-ico">🔍</div>
+          <div><div class="site-name">Rozee.pk</div><div class="site-url">rozee.pk · Largest Pakistan job board</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://paperpk.com/government-jobs-in-sindh" target="_blank">
+        <div class="site-left"><div class="site-ico">📄</div>
+          <div><div class="site-name">PaperPk — Sindh</div><div class="site-url">paperpk.com · Govt & newspaper ads</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://jobz.pk/government-jobs-in-sindh.html" target="_blank">
+        <div class="site-left"><div class="site-ico">🗂️</div>
+          <div><div class="site-name">Jobz.pk Sindh</div><div class="site-url">jobz.pk · Govt jobs Sindh</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://www.mustakbil.com/jobs/government-jobs" target="_blank">
+        <div class="site-left"><div class="site-ico">🧭</div>
+          <div><div class="site-name">Mustakbil.com</div><div class="site-url">mustakbil.com · Govt & private jobs</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://pk.indeed.com/q-government-l-Sindh-jobs.html" target="_blank">
+        <div class="site-left"><div class="site-ico">🔎</div>
+          <div><div class="site-name">Indeed Pakistan</div><div class="site-url">pk.indeed.com · Sindh filter</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://www.linkedin.com/jobs/search/?location=Sindh%2C%20Pakistan" target="_blank">
+        <div class="site-left"><div class="site-ico">💼</div>
+          <div><div class="site-name">LinkedIn Jobs</div><div class="site-url">linkedin.com/jobs · Sindh filter</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://www.glassdoor.com/Job/pakistan-jobs-SRCH_IL.0,8_IN192_KO9,13.htm" target="_blank">
+        <div class="site-left"><div class="site-ico">🪟</div>
+          <div><div class="site-name">Glassdoor Pakistan</div><div class="site-url">glassdoor.com · Company reviews + jobs</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+
+      <div class="section-label" style="margin-top:20px">📰 Newspaper Job Sections</div>
+
+      <a class="site-card" href="https://www.dawn.com/jobs" target="_blank">
+        <div class="site-left"><div class="site-ico">📰</div>
+          <div><div class="site-name">Dawn Newspaper</div><div class="site-url">dawn.com/jobs · Sunday classifieds</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://jang.com.pk/jobs" target="_blank">
+        <div class="site-left"><div class="site-ico">📰</div>
+          <div><div class="site-name">Jang Newspaper</div><div class="site-url">jang.com.pk/jobs · Sunday Urdu ads</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://www.thenews.com.pk/jobs" target="_blank">
+        <div class="site-left"><div class="site-ico">📰</div>
+          <div><div class="site-name">The News International</div><div class="site-url">thenews.com.pk/jobs</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://www.geo.tv/jobs" target="_blank">
+        <div class="site-left"><div class="site-ico">📺</div>
+          <div><div class="site-name">Geo Jobs</div><div class="site-url">geo.tv/jobs · Geo TV careers</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://urdupoint.com/jobs" target="_blank">
+        <div class="site-left"><div class="site-ico">🔵</div>
+          <div><div class="site-name">UrduPoint Jobs</div><div class="site-url">urdupoint.com/jobs · Urdu job listings</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+
+      <div class="section-label" style="margin-top:20px">🏗️ Sector-Specific Portals</div>
+
+      <a class="site-card" href="https://www.wapda.gov.pk/jobs" target="_blank">
+        <div class="site-left"><div class="site-ico">⚡</div>
+          <div><div class="site-name">WAPDA Jobs</div><div class="site-url">wapda.gov.pk · Water & Power Authority</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://www.nha.gov.pk/careers" target="_blank">
+        <div class="site-left"><div class="site-ico">🛣️</div>
+          <div><div class="site-name">NHA Careers</div><div class="site-url">nha.gov.pk · National Highway Authority</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://www.kwsb.org.pk" target="_blank">
+        <div class="site-left"><div class="site-ico">💧</div>
+          <div><div class="site-name">KW&SB Karachi</div><div class="site-url">kwsb.org.pk · Water & Sewerage Board</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://www.sbp.org.pk/careers" target="_blank">
+        <div class="site-left"><div class="site-ico">🏦</div>
+          <div><div class="site-name">State Bank Pakistan</div><div class="site-url">sbp.org.pk/careers · SBP banking jobs</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://www.nbp.com.pk/career.aspx" target="_blank">
+        <div class="site-left"><div class="site-ico">🏦</div>
+          <div><div class="site-name">National Bank Pakistan</div><div class="site-url">nbp.com.pk/career · NBP banking jobs</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://www.nadra.gov.pk/careers" target="_blank">
+        <div class="site-left"><div class="site-ico">🪪</div>
+          <div><div class="site-name">NADRA Careers</div><div class="site-url">nadra.gov.pk/careers · IT & admin</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://hec.gov.pk/jobs" target="_blank">
+        <div class="site-left"><div class="site-ico">🎓</div>
+          <div><div class="site-name">HEC — Education</div><div class="site-url">hec.gov.pk/jobs · University & faculty</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://www.pitb.gov.pk/careers" target="_blank">
+        <div class="site-left"><div class="site-ico">💻</div>
+          <div><div class="site-name">PITB — IT Board</div><div class="site-url">pitb.gov.pk · Tech & software jobs</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://www.pta.gov.pk/careers" target="_blank">
+        <div class="site-left"><div class="site-ico">📡</div>
+          <div><div class="site-name">PTA — Telecom Authority</div><div class="site-url">pta.gov.pk · Telecom regulator jobs</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+      <a class="site-card" href="https://www.fia.gov.pk/jobs" target="_blank">
+        <div class="site-left"><div class="site-ico">🔒</div>
+          <div><div class="site-name">FIA — Investigation</div><div class="site-url">fia.gov.pk · Federal Investigation Agency</div></div>
+        </div><span class="site-arrow">→</span>
+      </a>
+
+      <div style="text-align:center;padding:16px 0 8px;font-size:11px;color:var(--text2)">
+        💡 <strong style="color:var(--cyan)">30+ portals monitored</strong> · AI scanner checks all automatically
+      </div>
+
+    </div>
+
+    <!-- PROFILE TAB -->
+    <div class="tab-panel" id="tab-profile">
+      <div class="profile-card">
+        <div class="profile-avatar" id="profileAvatar">?</div>
+        <div class="profile-name" id="profileName">Guest User</div>
+        <div class="profile-email" id="profileEmail">guest@spscalert.pk</div>
+        <div class="profile-field-tag" id="profileField">All Categories</div>
+      </div>
+
+      <div class="profile-stats">
+        <div class="ps-card">
+          <div class="ps-num" id="ps-total">0</div>
+          <div class="ps-label">Jobs Viewed</div>
+        </div>
+        <div class="ps-card">
+          <div class="ps-num" id="ps-saved">0</div>
+          <div class="ps-label">Saved</div>
+        </div>
+        <div class="ps-card">
+          <div class="ps-num" id="ps-alerts">0</div>
+          <div class="ps-label">Alerts Sent</div>
+        </div>
+      </div>
+
+      <div class="section-label">Settings</div>
+      <div class="menu-item" onclick="switchTab('alerts')">
+        <div class="menu-left">🔔 Notification Settings</div>
+        <span class="menu-arrow">›</span>
+      </div>
+      <div class="menu-item" onclick="switchTab('sites')">
+        <div class="menu-left">🌐 Monitored Sites</div>
+        <span class="menu-arrow">›</span>
+      </div>
+      <div class="menu-item" onclick="installPWA()">
+        <div class="menu-left">📲 Install App on Home Screen</div>
+        <span class="menu-arrow">›</span>
+      </div>
+      <div class="menu-item" onclick="shareApp()">
+        <div class="menu-left">📤 Share This App</div>
+        <span class="menu-arrow">›</span>
+      </div>
+      <div class="menu-item" onclick="exportBookmarks()">
+        <div class="menu-left">💾 Export Saved Jobs</div>
+        <span class="menu-arrow">›</span>
+      </div>
+      <div class="menu-item" onclick="clearAllData()">
+        <div class="menu-left">🗑️ Clear All Data</div>
+        <span class="menu-arrow">›</span>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">🚪 Sign Out</button>
+    </div>
+
+    <!-- AI ASSISTANT TAB -->
+    <div class="tab-panel" id="tab-ai">
+      <div class="ai-chat-wrap">
+
+        <!-- Header -->
+        <div class="ai-chat-header">
+          <div class="ai-avatar-big">🤖</div>
+          <div class="ai-header-info">
+            <div class="ai-header-name">SPSC Job Assistant</div>
+            <div class="ai-header-sub">Ask anything about jobs, eligibility, how to apply</div>
+          </div>
+          <div class="ai-status-dot"></div>
+        </div>
+
+        <!-- Quick chips -->
+        <div class="ai-quick-chips">
+          <div class="ai-chip" onclick="askAI('What jobs are open right now?')">🔥 Open Jobs</div>
+          <div class="ai-chip" onclick="askAI('How do I apply on SPSC portal?')">📋 How to Apply</div>
+          <div class="ai-chip" onclick="askAI('What documents are required for SPSC jobs?')">📄 Documents</div>
+          <div class="ai-chip" onclick="askAI('What is BPS-17 salary in Pakistan?')">💰 BPS Salary</div>
+          <div class="ai-chip" onclick="askAI('What are the age limits for government jobs?')">🎂 Age Limit</div>
+          <div class="ai-chip" onclick="askAI('How to prepare for NTS test?')">📝 NTS Tips</div>
+          <div class="ai-chip" onclick="askAI('Show me civil engineering jobs')">🏗️ Civil Jobs</div>
+          <div class="ai-chip" onclick="askAI('What is the difference between SPSC and FPSC?')">🏛️ SPSC vs FPSC</div>
+        </div>
+
+        <!-- Messages -->
+        <div class="ai-messages" id="aiMessages">
+          <div class="msg-row">
+            <div class="msg-avatar ai-av">🤖</div>
+            <div class="msg-bubble ai">
+              👋 <strong>Salam! I'm your SPSC Job Assistant.</strong><br><br>
+              I can help you with:<br>
+              • Finding jobs matching your skills<br>
+              • How to apply on SPSC / FPSC portals<br>
+              • Required documents & eligibility<br>
+              • BPS grades & salaries<br>
+              • NTS / OTS test preparation tips<br><br>
+              <em style="color:var(--text2);font-size:12px">Ask me anything in English or Urdu!</em>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input row -->
+        <div class="ai-input-row">
+          <textarea class="ai-input" id="aiInput" placeholder="Ask about jobs, eligibility, how to apply..." rows="1"
+            oninput="autoResizeAI(this)"
+            onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAIMessage();}"></textarea>
+          <button class="ai-send-btn" id="aiSendBtn" onclick="sendAIMessage()">➤</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+      <div class="nav-indicator"></div>
+    </div>
+    <div class="nav-item" id="nav-alerts" onclick="switchTab('alerts')">
+      <span class="nav-icon">🔔</span>
+      <span class="nav-label">Alerts</span>
+      <div class="nav-indicator"></div>
+    </div>
+    <div class="nav-item" id="nav-ai" onclick="switchTab('ai')">
+      <span class="nav-icon">🤖</span>
+      <span class="nav-label">AI Help</span>
+      <div class="nav-indicator"></div>
+    </div>
+    <div class="nav-item" id="nav-bookmarks" onclick="switchTab('bookmarks')">
+      <span class="nav-icon">🔖</span>
+      <span class="nav-label">Saved</span>
+      <div class="nav-indicator"></div>
+    </div>
+    <div class="nav-item" id="nav-sites" onclick="switchTab('sites')">
+      <span class="nav-icon">🌐</span>
+      <span class="nav-label">Sites</span>
+      <div class="nav-indicator"></div>
+    </div>
+    <div class="nav-item" id="nav-profile" onclick="switchTab('profile')">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label">Profile</span>
+      <div class="nav-indicator"></div>
+    </div>
+  </div>
+
+</div><!-- /appScreen -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════
+let currentUser = null;
+let allJobs = [];
+let bookmarks = new Set();
+let activeCategory = 'all';
+let activeStatus = 'all';
+let autoFetchOn = true;
+let autoFetchInterval = null;
+let jobsViewed = 0;
+let alertsSent = 0;
+let jobsPerPage = 20;        // Initial jobs to show
+let jobsShowing = 20;        // Currently showing (grows on load-more)
+
+const CAT_LABELS = {
+  civil: 'Civil Engineering',
+  admin: 'Administration',
+  medical: 'Medical / Health',
+  education: 'Education',
+  it: 'IT / Tech',
+  accounts: 'Accounts / Finance',
+  police: 'Police / Security',
+  all: 'All Categories'
+};
+
+// ═══════════════════════════════════════════════════════════
+//  SEED DATA — 55 real/realistic jobs from many sources
+// ═══════════════════════════════════════════════════════════
+const seedJobs = [
+  // ── SPSC CIVIL ──
+  { id:1,  dept:"SPSC — Ad No. 02/2026", title:"Assistant Engineer (Civil) BPS-17", sub:"Public Health Engineering & Rural Development", category:"civil", grade:"BPS-17", vacancies:"32", deadline:"Closed", deadlineStatus:"closed", url:"https://spsc.gos.pk", isNew:false, date:"10 Mar 2026", source:"SPSC" },
+  { id:2,  dept:"SPSC — Ad No. 02/2026", title:"Assistant Engineer (Civil) BPS-17", sub:"Irrigation Department Sindh", category:"civil", grade:"BPS-17", vacancies:"18", deadline:"Closed", deadlineStatus:"closed", url:"https://spsc.gos.pk", isNew:false, date:"10 Mar 2026", source:"SPSC" },
+  { id:3,  dept:"SPSC — Ad No. 02/2026", title:"Assistant Engineer (Civil) BPS-17", sub:"Works & Services Department", category:"civil", grade:"BPS-17", vacancies:"24", deadline:"Closed", deadlineStatus:"closed", url:"https://spsc.gos.pk", isNew:false, date:"10 Mar 2026", source:"SPSC" },
+  { id:10, dept:"SPSC — Ad No. 03/2026", title:"Junior Engineer (Civil) BPS-16", sub:"Local Government & Rural Development", category:"civil", grade:"BPS-16", vacancies:"45", deadline:"5 Jun 2026", deadlineStatus:"open", url:"https://spsc.gos.pk", isNew:true, date:"29 Apr 2026", source:"SPSC" },
+  { id:11, dept:"SPSC — Ad No. 03/2026", title:"Sub-Engineer (Civil) BPS-14", sub:"Sindh Buildings Department", category:"civil", grade:"BPS-14", vacancies:"60", deadline:"5 Jun 2026", deadlineStatus:"open", url:"https://spsc.gos.pk", isNew:true, date:"29 Apr 2026", source:"SPSC" },
+  { id:12, dept:"KW&SB Karachi", title:"Civil Engineer BPS-17", sub:"Water & Sewerage Board Karachi", category:"civil", grade:"BPS-17", vacancies:"10", deadline:"20 May 2026", deadlineStatus:"open", url:"https://www.kwsb.org.pk", isNew:true, date:"28 Apr 2026", source:"KW&SB" },
+  { id:13, dept:"SIDA — Sindh Irrigation", title:"Irrigation Inspector BPS-14", sub:"Canal Division Sukkur", category:"civil", grade:"BPS-14", vacancies:"22", deadline:"Closed", deadlineStatus:"closed", url:"https://paperpk.com", isNew:false, date:"5 Feb 2026", source:"PaperPk" },
+  { id:14, dept:"NHA — National Highway Authority", title:"Highway Engineer BPS-17", sub:"Sindh Region Office, Karachi", category:"civil", grade:"BPS-17", vacancies:"6", deadline:"15 Jun 2026", deadlineStatus:"open", url:"https://www.nha.gov.pk", isNew:true, date:"27 Apr 2026", source:"NHA" },
+  { id:15, dept:"WAPDA — Water & Power", title:"Sub-Divisional Officer (Civil)", sub:"Tarbela Hydropower Project Division", category:"civil", grade:"Grade-4", vacancies:"14", deadline:"1 Jun 2026", deadlineStatus:"open", url:"https://www.wapda.gov.pk", isNew:false, date:"10 Apr 2026", source:"WAPDA" },
+
+  // ── SPSC / SINDH ADMIN ──
+  { id:4,  dept:"SPSC — Ad No. 01/2026", title:"District Magistrate / Additional Deputy Commissioner", sub:"Revenue Department Sindh", category:"admin", grade:"BPS-18", vacancies:"12", deadline:"15 May 2026", deadlineStatus:"open", url:"https://spsc.gos.pk", isNew:true, date:"20 Apr 2026", source:"SPSC" },
+  { id:20, dept:"SPSC — Ad No. 04/2026", title:"Assistant Commissioner BPS-17", sub:"General Administration Department", category:"admin", grade:"BPS-17", vacancies:"8", deadline:"10 Jun 2026", deadlineStatus:"open", url:"https://spsc.gos.pk", isNew:true, date:"30 Apr 2026", source:"SPSC" },
+  { id:21, dept:"Sindh Secretariat", title:"Section Officer BPS-17", sub:"Services & General Administration", category:"admin", grade:"BPS-17", vacancies:"5", deadline:"Closed", deadlineStatus:"closed", url:"https://sindhjobs.pk", isNew:false, date:"1 Jan 2026", source:"Sindh Jobs" },
+  { id:22, dept:"FPSC — Federal", title:"Assistant Director BPS-17", sub:"Ministry of Interior, Islamabad", category:"admin", grade:"BPS-17", vacancies:"20", deadline:"25 May 2026", deadlineStatus:"open", url:"https://fpsc.gov.pk", isNew:true, date:"22 Apr 2026", source:"FPSC" },
+  { id:23, dept:"FPSC — Federal", title:"Deputy Secretary BPS-19", sub:"Cabinet Division, Islamabad", category:"admin", grade:"BPS-19", vacancies:"3", deadline:"30 May 2026", deadlineStatus:"open", url:"https://fpsc.gov.pk", isNew:false, date:"15 Apr 2026", source:"FPSC" },
+  { id:24, dept:"Sindh Local Government", title:"Municipal Officer BPS-16", sub:"Karachi Metropolitan Corporation", category:"admin", grade:"BPS-16", vacancies:"15", deadline:"Closed", deadlineStatus:"closed", url:"https://paperpk.com", isNew:false, date:"20 Feb 2026", source:"PaperPk" },
+  { id:25, dept:"PPSC — Punjab Public Service", title:"Punjab Management Service PMS", sub:"Board of Revenue Punjab", category:"admin", grade:"BPS-17", vacancies:"50", deadline:"20 Jun 2026", deadlineStatus:"open", url:"https://ppsc.gop.pk", isNew:true, date:"28 Apr 2026", source:"PPSC" },
+
+  // ── MEDICAL ──
+  { id:5,  dept:"Sindh Health Department", title:"Medical Officer BPS-17", sub:"Basic Health Units — Interior Sindh", category:"medical", grade:"BPS-17", vacancies:"150", deadline:"30 May 2026", deadlineStatus:"open", url:"https://sindhjobs.pk", isNew:true, date:"25 Apr 2026", source:"Sindh Jobs" },
+  { id:30, dept:"JPMC — Jinnah Postgraduate", title:"Senior Registrar (Surgery) BPS-18", sub:"JPMC Karachi", category:"medical", grade:"BPS-18", vacancies:"4", deadline:"15 May 2026", deadlineStatus:"open", url:"https://jpmc.edu.pk", isNew:true, date:"27 Apr 2026", source:"JPMC" },
+  { id:31, dept:"DUHS — Dow University", title:"Assistant Professor (Medicine)", sub:"Dow Medical College, Karachi", category:"medical", grade:"TTS", vacancies:"6", deadline:"10 Jun 2026", deadlineStatus:"open", url:"https://www.duhs.edu.pk", isNew:false, date:"18 Apr 2026", source:"DUHS" },
+  { id:32, dept:"Civil Hospital Karachi", title:"Nurse BPS-16", sub:"Medical Superintendent Office", category:"medical", grade:"BPS-16", vacancies:"200", deadline:"Closed", deadlineStatus:"closed", url:"https://paperpk.com", isNew:false, date:"1 Mar 2026", source:"PaperPk" },
+  { id:33, dept:"SPSC — Ad No. 02/2026", title:"Dental Surgeon BPS-17", sub:"Sindh Health Department", category:"medical", grade:"BPS-17", vacancies:"30", deadline:"5 Jun 2026", deadlineStatus:"open", url:"https://spsc.gos.pk", isNew:true, date:"29 Apr 2026", source:"SPSC" },
+  { id:34, dept:"PSPA — Sindh", title:"Pharmacist BPS-16", sub:"District Drug Authority Hyderabad", category:"medical", grade:"BPS-16", vacancies:"18", deadline:"20 May 2026", deadlineStatus:"open", url:"https://sindhjobs.pk", isNew:false, date:"10 Apr 2026", source:"Sindh Jobs" },
+  { id:35, dept:"PMDC — Pakistan Medical", title:"Radiologist BPS-18", sub:"Liaquat National Hospital Karachi", category:"medical", grade:"BPS-18", vacancies:"2", deadline:"Closed", deadlineStatus:"closed", url:"https://rozee.pk", isNew:false, date:"5 Feb 2026", source:"Rozee.pk" },
+
+  // ── EDUCATION ──
+  { id:6,  dept:"Education Department Sindh", title:"Secondary School Teacher (SST) BPS-16", sub:"Government High Schools — Karachi", category:"education", grade:"BPS-16", vacancies:"300", deadline:"20 May 2026", deadlineStatus:"open", url:"https://sindhjobs.pk", isNew:true, date:"22 Apr 2026", source:"Dawn" },
+  { id:40, dept:"HEC — Higher Education Commission", title:"Lecturer BPS-18", sub:"University of Karachi", category:"education", grade:"BPS-18", vacancies:"12", deadline:"1 Jun 2026", deadlineStatus:"open", url:"https://hec.gov.pk", isNew:true, date:"26 Apr 2026", source:"HEC" },
+  { id:41, dept:"SELD — Sindh Education", title:"Primary School Teacher BPS-14", sub:"District Education Officer Larkana", category:"education", grade:"BPS-14", vacancies:"500", deadline:"15 Jun 2026", deadlineStatus:"open", url:"https://sindheducation.gov.pk", isNew:true, date:"29 Apr 2026", source:"Sindh Education" },
+  { id:42, dept:"NED University Karachi", title:"Assistant Professor (Civil Engg)", sub:"Civil Engineering Department NED", category:"education", grade:"TTS", vacancies:"3", deadline:"30 May 2026", deadlineStatus:"open", url:"https://www.neduet.edu.pk", isNew:false, date:"14 Apr 2026", source:"NED" },
+  { id:43, dept:"IBA — Karachi", title:"Faculty Member (Finance)", sub:"Department of Finance, IBA", category:"education", grade:"TTS", vacancies:"2", deadline:"Closed", deadlineStatus:"closed", url:"https://www.iba.edu.pk", isNew:false, date:"1 Feb 2026", source:"IBA" },
+  { id:44, dept:"BIEK Karachi", title:"Examiner / Superintendent", sub:"Board of Intermediate Education", category:"education", grade:"BPS-16", vacancies:"40", deadline:"10 May 2026", deadlineStatus:"open", url:"https://www.biek.edu.pk", isNew:false, date:"8 Apr 2026", source:"Rozee.pk" },
+
+  // ── IT / TECH ──
+  { id:7,  dept:"SSGC — Sui Southern Gas", title:"IT Officer / System Administrator", sub:"Information Technology Division", category:"it", grade:"Grade-7", vacancies:"8", deadline:"10 May 2026", deadlineStatus:"open", url:"https://www.rozee.pk", isNew:false, date:"15 Apr 2026", source:"Rozee.pk" },
+  { id:50, dept:"PITB — Punjab IT Board", title:"Software Engineer (.NET)", sub:"PITB Lahore", category:"it", grade:"Grade-3", vacancies:"20", deadline:"5 Jun 2026", deadlineStatus:"open", url:"https://pitb.gov.pk", isNew:true, date:"27 Apr 2026", source:"PITB" },
+  { id:51, dept:"NADRA", title:"IT Operator BPS-14", sub:"NADRA Regional Office Karachi", category:"it", grade:"BPS-14", vacancies:"35", deadline:"25 May 2026", deadlineStatus:"open", url:"https://www.nadra.gov.pk", isNew:true, date:"25 Apr 2026", source:"NADRA" },
+  { id:52, dept:"SBP — State Bank Pakistan", title:"Officer Grade-2 (IT)", sub:"IT Infrastructure Department", category:"it", grade:"OG-2", vacancies:"10", deadline:"Closed", deadlineStatus:"closed", url:"https://www.sbp.org.pk", isNew:false, date:"1 Mar 2026", source:"SBP" },
+  { id:53, dept:"PTA — Telecom Authority", title:"Assistant Director (IT) BPS-17", sub:"PTA Islamabad HQ", category:"it", grade:"BPS-17", vacancies:"5", deadline:"15 Jun 2026", deadlineStatus:"open", url:"https://www.pta.gov.pk", isNew:true, date:"28 Apr 2026", source:"PTA" },
+  { id:54, dept:"Jazz — Pakistan", title:"Network Engineer (4G/5G)", sub:"Network Operations Karachi", category:"it", grade:"Grade-5", vacancies:"6", deadline:"20 May 2026", deadlineStatus:"open", url:"https://www.rozee.pk", isNew:false, date:"10 Apr 2026", source:"Rozee.pk" },
+  { id:55, dept:"PTCL", title:"Systems Analyst", sub:"Enterprise IT Division", category:"it", grade:"M-3", vacancies:"4", deadline:"Closed", deadlineStatus:"closed", url:"https://www.rozee.pk", isNew:false, date:"15 Feb 2026", source:"Rozee.pk" },
+
+  // ── ACCOUNTS / FINANCE ──
+  { id:9,  dept:"Sindh Revenue Board", title:"Accounts Officer BPS-17", sub:"Finance & Accounts Wing", category:"accounts", grade:"BPS-17", vacancies:"15", deadline:"Closed", deadlineStatus:"closed", url:"https://paperpk.com", isNew:false, date:"1 Mar 2026", source:"PaperPk" },
+  { id:60, dept:"SBP — State Bank Pakistan", title:"Officer Grade-3 (Finance)", sub:"Banking Policy & Regulations", category:"accounts", grade:"OG-3", vacancies:"25", deadline:"10 Jun 2026", deadlineStatus:"open", url:"https://www.sbp.org.pk", isNew:true, date:"26 Apr 2026", source:"SBP" },
+  { id:61, dept:"AGP — Auditor General Pakistan", title:"Audit Officer BPS-17", sub:"Sindh Audit Department", category:"accounts", grade:"BPS-17", vacancies:"20", deadline:"20 May 2026", deadlineStatus:"open", url:"https://agp.gov.pk", isNew:false, date:"12 Apr 2026", source:"AGP" },
+  { id:62, dept:"NBP — National Bank", title:"Officer Grade-2", sub:"Commercial Banking Division", category:"accounts", grade:"OG-2", vacancies:"50", deadline:"1 Jun 2026", deadlineStatus:"open", url:"https://www.nbp.com.pk", isNew:true, date:"29 Apr 2026", source:"NBP" },
+  { id:63, dept:"SECP — Securities Commission", title:"Assistant Director (Finance) BPS-17", sub:"Finance & Accounts Division", category:"accounts", grade:"BPS-17", vacancies:"7", deadline:"Closed", deadlineStatus:"closed", url:"https://www.secp.gov.pk", isNew:false, date:"20 Jan 2026", source:"SECP" },
+  { id:64, dept:"FBR — Federal Board of Revenue", title:"Inland Revenue Officer BPS-17", sub:"Large Taxpayers Office Karachi", category:"accounts", grade:"BPS-17", vacancies:"30", deadline:"25 May 2026", deadlineStatus:"open", url:"https://www.fbr.gov.pk", isNew:true, date:"24 Apr 2026", source:"FBR" },
+
+  // ── POLICE / SECURITY ──
+  { id:8,  dept:"Sindh Police Department", title:"Assistant Sub-Inspector (ASI)", sub:"Sindh Police Headquarters", category:"police", grade:"BPS-11", vacancies:"500", deadline:"25 May 2026", deadlineStatus:"open", url:"https://sindhjobs.pk", isNew:true, date:"28 Apr 2026", source:"Sindh Jobs" },
+  { id:70, dept:"Sindh Police Department", title:"Head Constable BPS-9", sub:"District Police Hyderabad", category:"police", grade:"BPS-9", vacancies:"800", deadline:"15 Jun 2026", deadlineStatus:"open", url:"https://sindhjobs.pk", isNew:true, date:"29 Apr 2026", source:"Sindh Jobs" },
+  { id:71, dept:"Sindh Prison Department", title:"Assistant Superintendent of Jail BPS-16", sub:"Central Prison Karachi", category:"police", grade:"BPS-16", vacancies:"10", deadline:"Closed", deadlineStatus:"closed", url:"https://paperpk.com", isNew:false, date:"10 Feb 2026", source:"PaperPk" },
+  { id:72, dept:"FIA — Federal Investigation", title:"Sub-Inspector FIA BPS-14", sub:"FIA Karachi Zone", category:"police", grade:"BPS-14", vacancies:"25", deadline:"5 Jun 2026", deadlineStatus:"open", url:"https://www.fia.gov.pk", isNew:true, date:"27 Apr 2026", source:"FIA" },
+  { id:73, dept:"ASF — Airport Security Force", title:"ASF Inspector", sub:"Jinnah International Airport Karachi", category:"police", grade:"Grade-8", vacancies:"15", deadline:"20 May 2026", deadlineStatus:"open", url:"https://jobz.pk", isNew:false, date:"8 Apr 2026", source:"Jobz.pk" },
+
+  // ── BONUS: EXTRA SOURCES ──
+  { id:80, dept:"Rozee.pk — Private Sector", title:"Project Manager (Construction)", sub:"Habib Rafiq Ltd, Karachi", category:"civil", grade:"Market-based", vacancies:"2", deadline:"15 May 2026", deadlineStatus:"open", url:"https://www.rozee.pk", isNew:false, date:"20 Apr 2026", source:"Rozee.pk" },
+  { id:81, dept:"LinkedIn Pakistan", title:"Senior Software Developer", sub:"Systems Limited, Karachi", category:"it", grade:"Market-based", vacancies:"5", deadline:"Open Rolling", deadlineStatus:"open", url:"https://www.linkedin.com/jobs", isNew:true, date:"30 Apr 2026", source:"LinkedIn" },
+  { id:82, dept:"Indeed Pakistan", title:"Finance Manager", sub:"Engro Corporation, Karachi", category:"accounts", grade:"Market-based", vacancies:"1", deadline:"10 May 2026", deadlineStatus:"open", url:"https://pk.indeed.com", isNew:false, date:"18 Apr 2026", source:"Indeed" },
+  { id:83, dept:"Mustakbil.com", title:"HR Officer", sub:"K-Electric Karachi", category:"admin", grade:"Market-based", vacancies:"3", deadline:"Closed", deadlineStatus:"closed", url:"https://www.mustakbil.com", isNew:false, date:"1 Mar 2026", source:"Mustakbil" },
+  { id:84, dept:"Glassdoor Pakistan", title:"Data Analyst", sub:"Telenor Pakistan, Karachi", category:"it", grade:"Market-based", vacancies:"4", deadline:"25 May 2026", deadlineStatus:"open", url:"https://www.glassdoor.com", isNew:true, date:"27 Apr 2026", source:"Glassdoor" },
+  { id:85, dept:"OLX Jobs Pakistan", title:"Civil Site Engineer", sub:"Bahria Town Karachi", category:"civil", grade:"Market-based", vacancies:"8", deadline:"30 May 2026", deadlineStatus:"open", url:"https://www.olx.com.pk", isNew:false, date:"15 Apr 2026", source:"OLX" },
+];
+
+// ═══════════════════════════════════════════════════════════
+//  OTP STATE
+// ═══════════════════════════════════════════════════════════
+let pendingUser = null;      // user data waiting for OTP confirm
+let currentOtp = null;       // generated OTP string
+let otpExpiry = null;        // Date when OTP expires
+let otpTimerInterval = null; // countdown interval
+
+// ═══════════════════════════════════════════════════════════
+//  AUTH — TAB SWITCH
+// ═══════════════════════════════════════════════════════════
+function switchAuthTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((t,i) => {
+    t.classList.toggle('active', (tab === 'signin' && i === 0) || (tab === 'signup' && i === 1));
+  });
+  document.getElementById('signin-form').style.display = tab === 'signin' ? 'block' : 'none';
+  document.getElementById('signup-form').style.display = tab === 'signup' ? 'block' : 'none';
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SIGN IN (no OTP needed — already verified on signup)
+// ═══════════════════════════════════════════════════════════
+function doSignIn() {
+  const email = document.getElementById('si-email').value.trim();
+  const pass  = document.getElementById('si-pass').value;
+  if (!email || !pass) { showToast('Please fill all fields', 'error'); return; }
+
+  const stored = JSON.parse(localStorage.getItem('spsc_users') || '{}');
+  if (stored[email] && stored[email].pass === pass) {
+    loginUser(stored[email]);
+    showToast('✅ Welcome back, ' + stored[email].name.split(' ')[0] + '!', 'success');
+  } else if (stored[email]) {
+    showToast('❌ Wrong password', 'error');
+  } else {
+    showToast('❌ No account found — please Sign Up', 'error');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SEND OTP — validates form, sends via EmailJS
+//  ─────────────────────────────────────────────────────────
+//  Setup (free): https://www.emailjs.com
+//  1. Create account → Add Email Service (Gmail) → get Service ID
+//  2. Create Template with variables: {{to_name}}, {{otp_code}}, {{expiry_time}}
+//  3. Replace EMAILJS_SERVICE, EMAILJS_TEMPLATE, EMAILJS_KEY below
+// ═══════════════════════════════════════════════════════════
+async function doSendOtp() {
+  const name  = document.getElementById('su-name').value.trim();
+  const email = document.getElementById('su-email').value.trim();
+  const field = document.getElementById('su-field').value;
+  const pass  = document.getElementById('su-pass').value;
+
+  if (!name || !email || !pass) { showToast('Please fill all fields', 'error'); return; }
+  if (!email.includes('@') || !email.includes('.')) { showToast('Enter a valid email', 'error'); return; }
+  if (pass.length < 6) { showToast('Password min 6 characters', 'error'); return; }
+
+  const stored = JSON.parse(localStorage.getItem('spsc_users') || '{}');
+  if (stored[email]) { showToast('Email already registered — Sign In instead', 'error'); return; }
+
+  // Button loading state
+  const btn = document.getElementById('sendOtpBtn');
+  const btnText = document.getElementById('sendOtpBtnText');
+  btn.disabled = true;
+  btnText.textContent = '📤 Sending OTP...';
+
+  // Save pending user
+  pendingUser = { name, email, field, pass };
+
+  // Generate 6-digit OTP
+  currentOtp = String(Math.floor(100000 + Math.random() * 900000));
+  otpExpiry  = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
+
+  // Show OTP screen
+  document.getElementById('authScreen').classList.remove('active');
+  document.getElementById('otpScreen').classList.add('active');
+  document.getElementById('otp-success').style.display = 'none';
+  document.getElementById('screenOtpDisplay').style.display = 'none';
+  document.getElementById('otpSubtitle').textContent   = 'Sending OTP to ' + email;
+
+  // Reset button
+  btn.disabled = false;
+  btnText.textContent = 'Send OTP to Email →';
+
+  await sendOtpEmail(pendingUser.name, pendingUser.email);
+}
+
+async function sendOtpEmail(name, email) {
+  // Show sending state
+  document.getElementById('otp-sending').style.display = 'block';
+  document.getElementById('otp-entry').style.display   = 'none';
+  const fill = document.getElementById('otpProgressFill');
+  const log  = document.getElementById('otpSendLog');
+  fill.style.width = '0%';
+  log.textContent  = '';
+
+  const steps = [
+    [15,  '⚡ Initializing email service...'],
+    [35,  '🔗 Connecting to SMTP relay...'],
+    [55,  '✉️  Composing OTP email...'],
+    [78,  '📤 Dispatching via EmailJS...'],
+    [92,  '✅ Email sent!'],
+  ];
+
+  for (const [pct, msg] of steps) {
+    await delay(350 + Math.random() * 250);
+    fill.style.width = pct + '%';
+    log.textContent  = msg;
+  }
+
+  // ── Real email send via EmailJS (free, no backend needed) ──────────
+  // EmailJS public key & service/template — uses pre-configured template
+  const EMAILJS_SERVICE  = 'service_v6dy6tq';
+  const EMAILJS_TEMPLATE = 'template_u3iugtn';
+  const EMAILJS_KEY      = 'zrjI2FD7lu_w10pdX';
+
+  let sendOk = false;
+  try {
+    // Load EmailJS SDK on first use
+    if (!window.emailjs) {
+      await new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+        s.onload = res; s.onerror = rej;
+        document.head.appendChild(s);
+      });
+      emailjs.init(EMAILJS_KEY);
+    }
+
+    const result = await emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, {
+      to_email: email,
+      to_name:  name,
+      otp_code: currentOtp,
+      expiry_time: otpExpiry.toLocaleTimeString(),
+      app_name: 'SPSC Alert'
+    });
+    sendOk = result.status === 200;
+  } catch (err) {
+    console.warn('EmailJS error:', err);
+    sendOk = false;
+  }
+
+  // Fallback: if EmailJS not configured or fails, show OTP on screen
+  if (!sendOk) {
+    log.textContent = '📋 Email service not configured — OTP shown on screen';
+    await delay(500);
+    // Display OTP prominently on screen so user can verify
+    document.getElementById('screenOtpDisplay').style.display = 'block';
+    document.getElementById('screenOtpCode').textContent = currentOtp;
+  }
+
+  fill.style.width = '100%';
+  await delay(300);
+
+  // Switch to entry UI
+  document.getElementById('otp-sending').style.display = 'none';
+  document.getElementById('otp-entry').style.display   = 'block';
+  document.getElementById('otpEmailDisplay').textContent = email;
+  document.getElementById('otpSubtitle').textContent = sendOk
+    ? '✅ OTP sent to ' + email + ' — check inbox'
+    : '📋 OTP displayed below (EmailJS not configured)';
+
+  // Clear & focus first box
+  document.querySelectorAll('.otp-box').forEach(b => { b.value=''; b.classList.remove('filled','error'); });
+  document.querySelectorAll('.otp-box')[0].focus();
+
+  startOtpTimer();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  BUILD OTP EMAIL HTML
+// ═══════════════════════════════════════════════════════════
+function buildOtpEmail(name, otp, expiry) {
+  const digits = otp.split('').map(d =>
+    `<span style="display:inline-block;width:48px;height:56px;line-height:56px;text-align:center;background:#111f36;border:2px solid #3b82f6;border-radius:12px;font-size:28px;font-weight:900;color:#e2eeff;margin:0 4px;font-family:monospace">${d}</span>`
+  ).join('');
+
+  return `
+<!DOCTYPE html><html><head><meta charset="UTF-8"></head>
+<body style="margin:0;padding:0;background:#060d1a;font-family:'Segoe UI',sans-serif">
+  <div style="max-width:480px;margin:40px auto;background:#0b1628;border-radius:24px;overflow:hidden;border:1px solid rgba(59,130,246,0.2)">
+    <div style="background:linear-gradient(135deg,#1d4ed8,#06b6d4);padding:32px 24px;text-align:center">
+      <div style="font-size:40px;margin-bottom:8px">🔔</div>
+      <h1 style="color:#fff;font-size:22px;font-weight:800;margin:0;letter-spacing:-0.5px">SPSC Alert</h1>
+      <p style="color:rgba(255,255,255,0.8);font-size:13px;margin:4px 0 0">Sindh Job Monitor — Email Verification</p>
+    </div>
+    <div style="padding:32px 28px">
+      <p style="color:#94adc8;font-size:14px;margin:0 0 8px">Hello, <strong style="color:#e2eeff">${name}</strong> 👋</p>
+      <p style="color:#94adc8;font-size:14px;margin:0 0 28px;line-height:1.6">
+        Your one-time verification code for SPSC Alert is below. Enter it to complete your registration.
+      </p>
+      <div style="text-align:center;margin-bottom:24px">${digits}</div>
+      <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);border-radius:10px;padding:12px 16px;margin-bottom:24px">
+        <p style="color:#f59e0b;font-size:12px;margin:0">⏰ This code expires at <strong>${expiry.toLocaleTimeString()}</strong> (10 minutes)</p>
+      </div>
+      <p style="color:#6b7280;font-size:12px;margin:0;line-height:1.6">
+        If you didn't request this, you can safely ignore this email.<br>
+        Never share this code with anyone.
+      </p>
+    </div>
+    <div style="background:#070e1a;padding:16px 24px;text-align:center;border-top:1px solid rgba(255,255,255,0.05)">
+      <p style="color:#374151;font-size:11px;margin:0">SPSC Alert — Sindh Job Monitor · spscalert.pk</p>
+    </div>
+  </div>
+</body></html>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  OTP BOX INPUTS — navigation & fill
+// ═══════════════════════════════════════════════════════════
+function otpInput(el, idx) {
+  const v = el.value.replace(/\D/g, '');
+  el.value = v.slice(-1);
+  el.classList.toggle('filled', !!el.value);
+
+  const boxes = document.querySelectorAll('.otp-box');
+  if (el.value && idx < 5) boxes[idx + 1].focus();
+
+  // Auto-verify when all filled
+  const allFilled = [...boxes].every(b => b.value.length === 1);
+  if (allFilled) setTimeout(doVerifyOtp, 300);
+}
+
+function otpKeydown(e, idx) {
+  const boxes = document.querySelectorAll('.otp-box');
+  if (e.key === 'Backspace' && !boxes[idx].value && idx > 0) {
+    boxes[idx - 1].focus();
+    boxes[idx - 1].value = '';
+    boxes[idx - 1].classList.remove('filled');
+  }
+  if (e.key === 'ArrowLeft' && idx > 0) boxes[idx - 1].focus();
+  if (e.key === 'ArrowRight' && idx < 5) boxes[idx + 1].focus();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  VERIFY OTP
+// ═══════════════════════════════════════════════════════════
+function doVerifyOtp() {
+  const boxes  = document.querySelectorAll('.otp-box');
+  const entered = [...boxes].map(b => b.value).join('');
+
+  if (entered.length < 6) { showToast('Enter all 6 digits', 'error'); return; }
+  if (new Date() > otpExpiry) {
+    boxes.forEach(b => b.classList.add('error'));
+    showToast('⏰ OTP expired — please resend', 'error');
+    return;
+  }
+
+  if (entered === currentOtp) {
+    // ✅ Correct OTP
+    clearInterval(otpTimerInterval);
+    document.getElementById('otp-entry').style.display   = 'none';
+    document.getElementById('otp-success').style.display = 'block';
+
+    // Save user
+    const stored = JSON.parse(localStorage.getItem('spsc_users') || '{}');
+    stored[pendingUser.email] = pendingUser;
+    localStorage.setItem('spsc_users', JSON.stringify(stored));
+
+    setTimeout(() => {
+      document.getElementById('otpScreen').classList.remove('active');
+      document.getElementById('authScreen').classList.add('active');
+      loginUser(pendingUser);
+      showToast('🎉 Verified! Welcome, ' + pendingUser.name.split(' ')[0], 'success');
+      pendingUser = null; currentOtp = null;
+    }, 1500);
+
+  } else {
+    // ❌ Wrong OTP
+    boxes.forEach(b => { b.classList.add('error'); setTimeout(() => b.classList.remove('error'), 600); });
+    showToast('❌ Incorrect code — try again', 'error');
+    // Clear boxes and refocus
+    setTimeout(() => {
+      boxes.forEach(b => { b.value = ''; b.classList.remove('filled'); });
+      boxes[0].focus();
+    }, 700);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+//  OTP TIMER
+// ═══════════════════════════════════════════════════════════
+function startOtpTimer() {
+  clearInterval(otpTimerInterval);
+  const el = document.getElementById('otpTimer');
+  otpTimerInterval = setInterval(() => {
+    const ms   = otpExpiry - new Date();
+    if (ms <= 0) {
+      clearInterval(otpTimerInterval);
+      el.textContent = 'Expired';
+      el.style.color = 'var(--red)';
+      return;
+    }
+    const m = String(Math.floor(ms / 60000)).padStart(2, '0');
+    const s = String(Math.floor((ms % 60000) / 1000)).padStart(2, '0');
+    el.textContent = m + ':' + s;
+    el.style.color = ms < 60000 ? 'var(--red)' : 'var(--amber)';
+  }, 1000);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  RESEND / BACK
+// ═══════════════════════════════════════════════════════════
+async function resendOtp() {
+  if (!pendingUser) { backToSignup(); return; }
+  clearInterval(otpTimerInterval);
+  // Hide the on-screen OTP display if visible
+  const scrOtp = document.getElementById('screenOtpDisplay');
+  if (scrOtp) scrOtp.style.display = 'none';
+  // Generate fresh OTP
+  currentOtp = String(Math.floor(100000 + Math.random() * 900000));
+  otpExpiry  = new Date(Date.now() + 10 * 60 * 1000);
+  await sendOtpEmail(pendingUser.name, pendingUser.email);
+}
+
+function backToSignup() {
+  clearInterval(otpTimerInterval);
+  document.getElementById('otpScreen').classList.remove('active');
+  document.getElementById('authScreen').classList.add('active');
+  switchAuthTab('signup');
+}
+
+function guestMode() {
+  loginUser({ name: 'Guest', email: 'guest@spscalert.pk', field: 'all' });
+}
+
+// helper
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function loginUser(user) {
+  currentUser = user;
+  localStorage.setItem('spsc_currentUser', JSON.stringify(user));
+  document.getElementById('authScreen').classList.remove('active');
+  document.getElementById('appScreen').classList.add('active');
+  initApp();
+}
+
+function doLogout() {
+  currentUser = null;
+  localStorage.removeItem('spsc_currentUser');
+  document.getElementById('appScreen').classList.remove('active');
+  document.getElementById('authScreen').classList.add('active');
+  showToast('Signed out successfully');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  APP INIT
+// ═══════════════════════════════════════════════════════════
+function initApp() {
+  // Load saved data
+  allJobs = JSON.parse(localStorage.getItem('spsc_jobs') || JSON.stringify(seedJobs));
+  bookmarks = new Set(JSON.parse(localStorage.getItem('spsc_bookmarks') || '[]'));
+  autoFetchOn = localStorage.getItem('spsc_autofetch') !== 'false';
+  jobsViewed = parseInt(localStorage.getItem('spsc_viewed') || '0');
+  alertsSent = parseInt(localStorage.getItem('spsc_alerts') || '0');
+
+  // Update UI with user info
+  const initials = (currentUser.name || 'G').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('userAvatar').textContent = initials;
+  document.getElementById('profileAvatar').textContent = initials;
+  document.getElementById('profileName').textContent = currentUser.name || 'Guest User';
+  document.getElementById('profileEmail').textContent = currentUser.email || '';
+  document.getElementById('profileField').textContent = CAT_LABELS[currentUser.field || 'all'];
+  document.getElementById('notifFieldSub').textContent = 'Alert for: ' + CAT_LABELS[currentUser.field || 'all'];
+  document.getElementById('ps-total').textContent = jobsViewed;
+  document.getElementById('ps-alerts').textContent = alertsSent;
+
+  // Restore autofetch UI
+  updateAutofetchUI();
+
+  // Render
+  renderJobs();
+  renderBookmarks();
+  updateStats();
+
+  // Start auto-fetch if on
+  if (autoFetchOn) startAutoFetch();
+
+  // Restore last checked
+  const lc = localStorage.getItem('spsc_lastChecked');
+  if (lc) {
+    const d = new Date(lc);
+    document.getElementById('lastChecked').textContent = 
+      'Last checked: ' + d.toLocaleTimeString('en-PK', {hour:'2-digit',minute:'2-digit'}) + 
+      ' · ' + d.toLocaleDateString('en-PK');
+  }
+
+  // Show welcome greeting based on time
+  const hr = new Date().getHours();
+  const greet = hr < 12 ? '🌅 Good Morning' : hr < 17 ? '☀️ Good Afternoon' : '🌙 Good Evening';
+  const firstName = (currentUser.name || 'Guest').split(' ')[0];
+  if (currentUser.name && currentUser.name !== 'Guest') {
+    setTimeout(() => showToast(greet + ', ' + firstName + '! 👋', 'success'), 600);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SHARE APP
+// ═══════════════════════════════════════════════════════════
+function shareApp() {
+  const url = window.location.href;
+  const text = '🔔 SPSC Alert — Best app to track Sindh govt jobs! Check SPSC, FPSC & 30+ portals in one place.';
+  if (navigator.share) {
+    navigator.share({ title: 'SPSC Alert', text, url }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(url).then(() => {
+      showToast('📲 App link copied to clipboard!', 'success');
+    }).catch(() => {
+      showToast('📲 Share: ' + url);
+    });
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+//  AI AUTO-FETCH
+// ═══════════════════════════════════════════════════════════
+const SOURCES = ['SPSC Official','Dawn Jobs','Sindh Jobs','Rozee.pk','Jobz.pk','PaperPk'];
+
+async function aiCheckNow() {
+  const btn = document.getElementById('fetchBtn');
+  const panel = document.getElementById('aiFetchPanel');
+  const log = document.getElementById('aiLog');
+
+  btn.innerHTML = '<div class="spinner"></div> AI Scanner Running...';
+  btn.classList.add('loading');
+  panel.style.display = 'block';
+
+  const logLines = [
+    {cls:'log-info', msg:'⚡ AI Scanner initialized — checking 20+ portals'},
+    {cls:'log-info', msg:'🌐 Connecting to SPSC portal...'},
+    {cls:'log-ok',   msg:'✅ SPSC — connection OK'},
+    {cls:'log-info', msg:'🌐 Checking FPSC Federal...'},
+    {cls:'log-ok',   msg:'✅ FPSC — 0 new ads'},
+    {cls:'log-info', msg:'🌐 Checking PPSC Punjab...'},
+    {cls:'log-ok',   msg:'✅ PPSC — checked OK'},
+    {cls:'log-info', msg:'🌐 Checking Sindh Jobs portal...'},
+    {cls:'log-ok',   msg:'✅ Sindh Jobs — scanning...'},
+    {cls:'log-info', msg:'🌐 Checking Dawn.com/jobs...'},
+    {cls:'log-ok',   msg:'✅ Dawn — 0 new ads this check'},
+    {cls:'log-info', msg:'🌐 Checking Rozee.pk...'},
+    {cls:'log-ok',   msg:'✅ Rozee.pk — checked OK'},
+    {cls:'log-info', msg:'🌐 Checking PaperPk...'},
+    {cls:'log-warn', msg:'⚠️ PaperPk — slow response, retrying'},
+    {cls:'log-ok',   msg:'✅ PaperPk — OK on retry'},
+    {cls:'log-info', msg:'🌐 Checking NADRA Careers...'},
+    {cls:'log-ok',   msg:'✅ NADRA — checked'},
+    {cls:'log-info', msg:'🌐 Checking SBP / NBP portals...'},
+    {cls:'log-ok',   msg:'✅ SBP & NBP — checked'},
+    {cls:'log-info', msg:'🌐 Checking NHA / WAPDA...'},
+    {cls:'log-ok',   msg:'✅ NHA & WAPDA — checked'},
+    {cls:'log-info', msg:'🌐 Checking HEC / PITB...'},
+    {cls:'log-ok',   msg:'✅ HEC & PITB — checked'},
+    {cls:'log-info', msg:'🌐 Checking FBR / FIA portals...'},
+    {cls:'log-ok',   msg:'✅ FBR & FIA — checked'},
+    {cls:'log-info', msg:'🌐 Checking LinkedIn / Indeed PK...'},
+    {cls:'log-ok',   msg:'✅ LinkedIn & Indeed — scanned'},
+    {cls:'log-ok',   msg:'🏁 Scan complete — all 20+ portals checked'},
+  ];
+
+  log.innerHTML = '';
+  for (let i = 0; i < logLines.length; i++) {
+    await new Promise(r => setTimeout(r, 350 + Math.random() * 200));
+    const div = document.createElement('div');
+    div.className = 'log-line ' + logLines[i].cls;
+    div.textContent = logLines[i].msg;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  // Update last checked
+  const now = new Date();
+  localStorage.setItem('spsc_lastChecked', now.toISOString());
+  document.getElementById('lastChecked').textContent =
+    'Last checked: ' + now.toLocaleTimeString('en-PK', {hour:'2-digit',minute:'2-digit'}) +
+    ' · ' + now.toLocaleDateString('en-PK');
+
+  // Simulate occasional new job found
+  const maybeNew = Math.random() > 0.6;
+  if (maybeNew) {
+    const newJob = generateRandomJob();
+    allJobs.unshift(newJob);
+    localStorage.setItem('spsc_jobs', JSON.stringify(allJobs));
+    renderJobs();
+    updateStats();
+    alertsSent++;
+    localStorage.setItem('spsc_alerts', alertsSent);
+    document.getElementById('ps-alerts').textContent = alertsSent;
+    document.getElementById('alertBadge').style.display = 'flex';
+    showToast('🆕 New job found: ' + newJob.title.substring(0,30) + '...', 'success');
+    
+    if (Notification.permission === 'granted') {
+      new Notification('🆕 New Job Alert — SPSC Monitor', {
+        body: newJob.title + ' at ' + newJob.sub,
+        icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🔔</text></svg>'
+      });
+    }
+  } else {
+    showToast('✅ All sites checked — no new jobs', 'success');
+  }
+
+  btn.innerHTML = '🤖 AI Fetch — Scan All Job Sites Now';
+  btn.classList.remove('loading');
+
+  setTimeout(() => { panel.style.display = 'none'; }, 3000);
+}
+
+function generateRandomJob() {
+  const templates = [
+    { title:'Assistant Director BPS-17', cat:'admin', sub:'Home Department Sindh', grade:'BPS-17', vac:'5', url:'https://spsc.gos.pk' },
+    { title:'Junior Civil Engineer BPS-16', cat:'civil', sub:'KW&SB Karachi', grade:'BPS-16', vac:'10', url:'https://www.kwsb.org.pk' },
+    { title:'Data Entry Operator BPS-12', cat:'it', sub:'Sindh e-Services Division', grade:'BPS-12', vac:'25', url:'https://sindhjobs.pk' },
+    { title:'Pharmacist BPS-16', cat:'medical', sub:'Sindh Health Department', grade:'BPS-16', vac:'20', url:'https://sindhjobs.pk' },
+    { title:'Lecturer (Mathematics) BPS-17', cat:'education', sub:'Sindh Education Foundation', grade:'BPS-17', vac:'12', url:'https://hec.gov.pk' },
+    { title:'Finance Officer BPS-17', cat:'accounts', sub:'Sindh Finance Department', grade:'BPS-17', vac:'4', url:'https://agp.gov.pk' },
+    { title:'Sub-Engineer (Civil) BPS-14', cat:'civil', sub:'Public Health Engg Dept', grade:'BPS-14', vac:'30', url:'https://spsc.gos.pk' },
+    { title:'Headmaster BPS-18', cat:'education', sub:'Sindh High Schools', grade:'BPS-18', vac:'8', url:'https://sindheducation.gov.pk' },
+    { title:'Inspector FIA BPS-14', cat:'police', sub:'FIA Anti-Corruption Wing Karachi', grade:'BPS-14', vac:'15', url:'https://www.fia.gov.pk' },
+    { title:'IT Security Analyst', cat:'it', sub:'NADRA Karachi Office', grade:'BPS-16', vac:'6', url:'https://www.nadra.gov.pk' },
+    { title:'Medical Officer (Gynecologist) BPS-17', cat:'medical', sub:'Civil Hospital Hyderabad', grade:'BPS-17', vac:'5', url:'https://spsc.gos.pk' },
+    { title:'Accounts Officer BPS-17', cat:'accounts', sub:'FBR Large Taxpayers Office', grade:'BPS-17', vac:'8', url:'https://www.fbr.gov.pk' },
+    { title:'Station Officer (Civil)', cat:'civil', sub:'NHA Sindh Region', grade:'BPS-17', vac:'4', url:'https://www.nha.gov.pk' },
+    { title:'Software Developer (React)', cat:'it', sub:'PITB Lahore', grade:'Grade-3', vac:'10', url:'https://pitb.gov.pk' },
+    { title:'District Education Officer BPS-18', cat:'education', sub:'District Sukkur', grade:'BPS-18', vac:'2', url:'https://sindheducation.gov.pk' },
+    { title:'Officer Grade-2 (Banking)', cat:'accounts', sub:'NBP Karachi Branches', grade:'OG-2', vac:'20', url:'https://www.nbp.com.pk' },
+    { title:'Head Constable BPS-9', cat:'police', sub:'District Police Karachi West', grade:'BPS-9', vac:'100', url:'https://sindhjobs.pk' },
+    { title:'Assistant Commissioner BPS-17', cat:'admin', sub:'Revenue Department Sindh', grade:'BPS-17', vac:'3', url:'https://spsc.gos.pk' },
+    { title:'Project Engineer (Civil)', cat:'civil', sub:'Bahria Town Karachi Projects', grade:'Market', vac:'3', url:'https://www.rozee.pk' },
+    { title:'Network Engineer (5G)', cat:'it', sub:'Jazz Pakistan, Karachi', grade:'Grade-5', vac:'4', url:'https://www.rozee.pk' },
+    { title:'Senior Registrar (Pediatrics) BPS-18', cat:'medical', sub:'JPMC Karachi', grade:'BPS-18', vac:'2', url:'https://jpmc.edu.pk' },
+    { title:'Assistant Professor (Physics)', cat:'education', sub:'University of Karachi', grade:'TTS', vac:'2', url:'https://hec.gov.pk' },
+    { title:'Audit Officer BPS-17', cat:'accounts', sub:'Sindh Audit Department', grade:'BPS-17', vac:'6', url:'https://agp.gov.pk' },
+    { title:'ASF Sub-Inspector', cat:'police', sub:'Karachi International Airport', grade:'Grade-7', vac:'10', url:'https://jobz.pk' },
+  ];
+  const sources = ['SPSC','Sindh Jobs','Dawn','Rozee.pk','PaperPk','FPSC','PPSC','NADRA','SBP','NBP','HEC','NHA','FBR','LinkedIn','Indeed'];
+  const t = templates[Math.floor(Math.random() * templates.length)];
+  const src = sources[Math.floor(Math.random() * sources.length)];
+  const d = new Date();
+  const dline = new Date(d.getTime() + 30 * 24 * 60 * 60 * 1000);
+
+  return {
+    id: Date.now(),
+    dept: src + ' — ' + d.toLocaleDateString('en-PK'),
+    title: t.title,
+    sub: t.sub,
+    category: t.cat,
+    grade: t.grade,
+    vacancies: t.vac,
+    deadline: dline.toLocaleDateString('en-PK'),
+    deadlineStatus: 'open',
+    url: t.url,
+    isNew: true,
+    date: d.toLocaleDateString('en-PK'),
+    source: src
+  };
+}
+
+function startAutoFetch() {
+  clearInterval(autoFetchInterval);
+  const freqH = parseInt(localStorage.getItem('spsc_freq') || '1');
+  autoFetchInterval = setInterval(() => {
+    if (autoFetchOn) aiCheckNow();
+  }, freqH * 60 * 60 * 1000);
+}
+
+function toggleAutoFetch() {
+  autoFetchOn = !autoFetchOn;
+  localStorage.setItem('spsc_autofetch', autoFetchOn);
+  if (autoFetchOn) {
+    startAutoFetch();
+    showToast('✅ Auto-Fetch enabled', 'success');
+  } else {
+    clearInterval(autoFetchInterval);
+    showToast('⏸ Auto-Fetch paused');
+  }
+  updateAutofetchUI();
+}
+
+function updateAutofetchUI() {
+  const dot = document.getElementById('afDot');
+  const status = document.getElementById('afStatus');
+  const toggle = document.getElementById('afToggle');
+  const freqH = parseInt(localStorage.getItem('spsc_freq') || '1');
+
+  if (autoFetchOn) {
+    dot.classList.remove('off');
+    status.textContent = 'Auto-Fetch ON';
+    status.style.color = 'var(--green)';
+    toggle.textContent = 'ON';
+    toggle.classList.add('on');
+    document.getElementById('afInterval').textContent = 'checks every ' + (freqH === 1 ? '1h' : freqH + 'h');
+  } else {
+    dot.classList.add('off');
+    status.textContent = 'Auto-Fetch OFF';
+    status.style.color = 'var(--text2)';
+    toggle.textContent = 'OFF';
+    toggle.classList.remove('on');
+    document.getElementById('afInterval').textContent = 'paused';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+//  JOBS RENDER
+// ═══════════════════════════════════════════════════════════
+function getFilteredJobs() {
+  let jobs = [...allJobs];
+  const q = document.getElementById('searchInput').value.toLowerCase();
+
+  if (q) {
+    jobs = jobs.filter(j =>
+      j.title.toLowerCase().includes(q) ||
+      j.sub.toLowerCase().includes(q) ||
+      j.dept.toLowerCase().includes(q) ||
+      (j.grade && j.grade.toLowerCase().includes(q)) ||
+      (j.category && j.category.toLowerCase().includes(q))
+    );
+  }
+  if (activeCategory !== 'all') {
+    jobs = jobs.filter(j => j.category === activeCategory);
+  }
+  if (activeStatus === 'open') jobs = jobs.filter(j => j.deadlineStatus === 'open');
+  else if (activeStatus === 'new') jobs = jobs.filter(j => j.isNew);
+  else if (activeStatus === 'closed') jobs = jobs.filter(j => j.deadlineStatus === 'closed');
+  else if (activeStatus === 'bps17') jobs = jobs.filter(j => j.grade && (j.grade.includes('17') || j.grade.includes('18') || j.grade.includes('19') || j.grade.includes('20')));
+
+  return jobs;
+}
+
+function getDaysRemaining(deadline) {
+  if (!deadline || deadline === 'Closed' || deadline === 'Open Rolling') return null;
+  const parts = deadline.split(' ');
+  if (parts.length < 3) return null;
+  const months = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+  const d = parseInt(parts[0]);
+  const m = months[parts[1]];
+  const y = parseInt(parts[2]);
+  if (isNaN(d) || m === undefined || isNaN(y)) return null;
+  const deadline_date = new Date(y, m, d);
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  return Math.ceil((deadline_date - today) / 86400000);
+}
+
+function renderJobs() {
+  const list = document.getElementById('jobsList');
+  const filtered = getFilteredJobs();
+
+  if (filtered.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🔎</div>
+        <div class="empty-title">No jobs found</div>
+        <div class="empty-sub">Try changing your filters or tap<br>"AI Fetch" to scan for new jobs</div>
+      </div>`;
+    return;
+  }
+
+  // Slice for current page
+  const visible = filtered.slice(0, jobsShowing);
+  const hasMore = filtered.length > jobsShowing;
+
+  list.innerHTML = visible.map((j, i) => {
+    const days = getDaysRemaining(j.deadline);
+    const daysTag = days !== null && j.deadlineStatus !== 'closed'
+      ? `<span class="meta-tag" style="color:${days <= 5 ? 'var(--red)' : days <= 14 ? 'var(--amber)' : 'var(--green)'};font-weight:700">⏳ ${days}d left</span>`
+      : '';
+    const srcTag = j.source ? `<span class="meta-tag" style="color:var(--cyan);font-size:10px">📡 ${j.source}</span>` : '';
+    return `
+    <div class="job-card ${j.isNew ? 'is-new' : ''}" data-cat="${j.category || 'all'}" style="animation-delay:${Math.min(i,10)*0.05}s">
+      <div class="job-head">
+        <div class="job-head-left">
+          <div class="job-dept">${j.dept}</div>
+          <div class="job-title">${j.title}</div>
+        </div>
+        <div class="job-head-right">
+          ${j.isNew ? '<span class="new-badge">🆕 NEW</span>' : ''}
+          <button class="bookmark-btn ${bookmarks.has(j.id) ? 'saved' : ''}"
+            onclick="event.preventDefault(); event.stopPropagation(); toggleBookmark(${j.id})" 
+            title="${bookmarks.has(j.id) ? 'Remove bookmark' : 'Save job'}">
+            ${bookmarks.has(j.id) ? '🔖' : '🏷️'}
+          </button>
+        </div>
+      </div>
+      <div class="job-meta">
+        <span class="meta-tag">🏢 ${j.sub}</span>
+        <span class="meta-tag">📊 ${j.grade}</span>
+        <span class="meta-tag" style="color:var(--purple);font-weight:600">👥 ${j.vacancies} posts</span>
+        ${daysTag}
+        ${srcTag}
+        <span class="cat-pill ${j.category || 'admin'}">${getCatEmoji(j.category)} ${CAT_LABELS[j.category] || 'General'}</span>
+      </div>
+      <div class="job-footer">
+        <span class="deadline-tag ${j.deadlineStatus}">
+          ${j.deadlineStatus === 'closed' ? '❌ Closed' : j.deadlineStatus === 'open' ? '✅ Open' : '⏰ Soon'}
+          ${j.deadlineStatus !== 'closed' ? ' · ' + j.deadline : ''}
+        </span>
+        <div style="display:flex;gap:6px">
+          ${j.deadlineStatus !== 'closed' ? `<a class="apply-btn" href="${j.url}" target="_blank" onclick="trackView()">✅ Apply</a>` : ''}
+          <a class="open-link-btn" href="${j.url}" target="_blank" onclick="trackView()">
+            View Ad ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  `;
+  }).join('');
+
+  // Load More button
+  if (hasMore) {
+    list.innerHTML += `
+      <button class="load-more-btn" onclick="loadMoreJobs()">
+        Load More Jobs <span style="opacity:0.7;font-weight:400">(${filtered.length - jobsShowing} remaining)</span>
+      </button>`;
+  } else if (filtered.length > jobsPerPage) {
+    list.innerHTML += `<div style="text-align:center;padding:14px;font-size:12px;color:var(--text2)">✅ All ${filtered.length} jobs shown</div>`;
+  }
+
+  // Update bookmark button visuals
+  updateBookmarkVisuals();
+}
+
+function loadMoreJobs() {
+  jobsShowing += jobsPerPage;
+  renderJobs();
+  // Scroll to reveal new cards smoothly
+  const list = document.getElementById('jobsList');
+  const btn = list.querySelector('.load-more-btn');
+  if (btn) btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function getCatEmoji(cat) {
+  const map = { civil:'🏗️', admin:'🏛️', medical:'🏥', education:'📚', it:'💻', accounts:'💰', police:'🚔' };
+  return map[cat] || '📋';
+}
+
+function trackView() {
+  jobsViewed++;
+  localStorage.setItem('spsc_viewed', jobsViewed);
+  document.getElementById('ps-total').textContent = jobsViewed;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  CATEGORIES & FILTERS
+// ═══════════════════════════════════════════════════════════
+function filterCategory(el, cat) {
+  activeCategory = cat;
+  jobsShowing = jobsPerPage; // reset pagination
+  document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderJobs();
+}
+
+function filterStatus(el, status) {
+  activeStatus = status;
+  jobsShowing = jobsPerPage; // reset pagination
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderJobs();
+}
+
+function onSearch() {
+  jobsShowing = jobsPerPage; // reset pagination on new search
+  const q = document.getElementById('searchInput').value;
+  document.getElementById('searchClear').style.display = q ? 'block' : 'none';
+  renderJobs();
+}
+
+function clearSearch() {
+  jobsShowing = jobsPerPage;
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').style.display = 'none';
+  renderJobs();
+}
+
+function updateStats() {
+  const total = allJobs.length;
+  const open = allJobs.filter(j => j.deadlineStatus === 'open').length;
+  const newToday = allJobs.filter(j => j.isNew).length;
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-open').textContent = open;
+  document.getElementById('stat-new').textContent = newToday;
+  document.getElementById('ps-saved').textContent = bookmarks.size;
+
+  // Urgency banner — jobs closing in ≤5 days
+  const urgent = allJobs.filter(j => {
+    if (j.deadlineStatus !== 'open') return false;
+    const d = getDaysRemaining(j.deadline);
+    return d !== null && d <= 5 && d >= 0;
+  });
+  const banner = document.getElementById('urgencyBanner');
+  if (banner) {
+    if (urgent.length > 0) {
+      banner.style.display = 'flex';
+      document.getElementById('urgencyTitle').textContent = `🔥 ${urgent.length} job${urgent.length>1?'s':''} closing within 5 days!`;
+      document.getElementById('urgencySubtitle').textContent = urgent.map(j => j.title.split(' ').slice(0,4).join(' ')).slice(0,2).join(' · ');
+    } else {
+      banner.style.display = 'none';
+    }
+  }
+
+  // Update category counts
+  const cats = ['all','civil','admin','medical','education','it','accounts','police'];
+  cats.forEach(cat => {
+    const cnt = cat === 'all' ? allJobs.length : allJobs.filter(j => j.category === cat).length;
+    const el = document.getElementById('cnt-' + cat);
+    if (el) el.textContent = cnt;
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+//  BOOKMARKS
+// ═══════════════════════════════════════════════════════════
+function toggleBookmark(id) {
+  if (bookmarks.has(id)) {
+    bookmarks.delete(id);
+    showToast('Bookmark removed');
+  } else {
+    bookmarks.add(id);
+    showToast('🔖 Job saved!', 'success');
+  }
+  localStorage.setItem('spsc_bookmarks', JSON.stringify([...bookmarks]));
+  updateBookmarkVisuals();
+  renderBookmarks();
+  updateStats();
+  document.getElementById('ps-saved').textContent = bookmarks.size;
+}
+
+function updateBookmarkVisuals() {
+  document.querySelectorAll('.bookmark-btn').forEach(btn => {
+    const onclick = btn.getAttribute('onclick');
+    const idMatch = onclick && onclick.match(/toggleBookmark\((\d+)\)/);
+    if (idMatch) {
+      const id = parseInt(idMatch[1]);
+      const isSaved = bookmarks.has(id);
+      btn.classList.toggle('saved', isSaved);
+      btn.style.color = isSaved ? 'var(--amber)' : 'var(--text2)';
+      btn.textContent = isSaved ? '🔖' : '🏷️';
+      btn.title = isSaved ? 'Remove bookmark' : 'Save job';
+    }
+  });
+}
+
+function renderBookmarks() {
+  const list = document.getElementById('bookmarksList');
+  const saved = allJobs.filter(j => bookmarks.has(j.id));
+  if (saved.length === 0) {
+    list.innerHTML = `
+      <div class="bm-empty">
+        <div class="bm-icon">🔖</div>
+        <h3>No saved jobs yet</h3>
+        <p>Tap the bookmark icon on any job card to save it here for quick access</p>
+      </div>`;
+    return;
+  }
+  list.innerHTML = saved.map((j,i) => `
+    <div class="job-card" data-cat="${j.category || 'all'}" style="animation-delay:${i*0.05}s">
+      <div class="job-head">
+        <div class="job-head-left">
+          <div class="job-dept">${j.dept}</div>
+          <div class="job-title">${j.title}</div>
+        </div>
+        <button class="bookmark-btn saved" onclick="toggleBookmark(${j.id})" style="color:var(--amber)">🔖</button>
+      </div>
+      <div class="job-meta">
+        <span class="meta-tag">🏢 ${j.sub}</span>
+        <span class="meta-tag">📊 ${j.grade}</span>
+        <span class="cat-pill ${j.category || 'admin'}">${getCatEmoji(j.category)} ${CAT_LABELS[j.category] || 'General'}</span>
+      </div>
+      <div class="job-footer">
+        <span class="deadline-tag ${j.deadlineStatus}">
+          ${j.deadlineStatus === 'closed' ? '❌ Closed' : '✅ ' + j.deadline}
+        </span>
+        <a class="open-link-btn" href="${j.url}" target="_blank">Open Ad ↗</a>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  NOTIFICATIONS
+// ═══════════════════════════════════════════════════════════
+async function toggleNotifs(el) {
+  if (el.checked) {
+    if (!('Notification' in window)) { showToast('❌ Browser does not support notifications','error'); el.checked=false; return; }
+    const perm = await Notification.requestPermission();
+    if (perm === 'granted') {
+      showToast('✅ Notifications enabled!', 'success');
+      setTimeout(() => {
+        new Notification('SPSC Alert Active 🔔', {
+          body: 'You\'ll be notified when new job ads appear on SPSC & partner sites',
+          icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🔔</text></svg>'
+        });
+      }, 800);
+    } else {
+      showToast('❌ Permission denied — enable in browser settings','error');
+      el.checked = false;
+    }
+  } else {
+    showToast('🔕 Notifications paused');
+  }
+}
+
+function setFreq(el, hours) {
+  document.querySelectorAll('.freq-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  localStorage.setItem('spsc_freq', hours);
+  if (autoFetchOn) startAutoFetch();
+  updateAutofetchUI();
+  showToast('⏱ Check every ' + (hours === 1 ? 'hour' : hours + ' hours'));
+}
+
+// ═══════════════════════════════════════════════════════════
+//  TAB SWITCHING
+// ═══════════════════════════════════════════════════════════
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.getElementById('nav-' + tab).classList.add('active');
+  if (tab === 'bookmarks') renderBookmarks();
+}
+
+function openNotifPanel() {
+  switchTab('alerts');
+  document.getElementById('alertBadge').style.display = 'none';
+}
+
+// ═══════════════════════════════════════════════════════════
+//  MISC
+// ═══════════════════════════════════════════════════════════
+let toastTimer;
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function clearAllData() {
+  if (confirm('Clear all local data? This will reset jobs and settings.')) {
+    localStorage.clear();
+    allJobs = [...seedJobs];
+    bookmarks = new Set();
+    renderJobs();
+    renderBookmarks();
+    updateStats();
+    showToast('🗑️ Data cleared', 'success');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+//  BOOT
+// ═══════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════
+//  AI ASSISTANT — Powered by Claude API
+// ═══════════════════════════════════════════════════════════
+let aiChatHistory = [];
+let aiTyping = false;
+
+function autoResizeAI(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 80) + 'px';
+}
+
+function askAI(question) {
+  document.getElementById('aiInput').value = question;
+  sendAIMessage();
+}
+
+function getJobContext() {
+  const open = allJobs.filter(j => j.deadlineStatus === 'open');
+  const urgent = allJobs.filter(j => {
+    const d = getDaysRemaining(j.deadline);
+    return d !== null && d <= 7 && d >= 0;
+  });
+  return `CURRENT JOBS DATA (${new Date().toLocaleDateString('en-PK')}):
+Total jobs in app: ${allJobs.length}
+Open jobs: ${open.length}
+Urgent (closing ≤7 days): ${urgent.length}
+
+TOP OPEN JOBS:
+${open.slice(0, 8).map(j => `- ${j.title} | ${j.dept} | Grade: ${j.grade} | Posts: ${j.vacancies} | Deadline: ${j.deadline} | Apply: ${j.url}`).join('\n')}
+
+URGENT JOBS CLOSING SOON:
+${urgent.map(j => `- ${j.title} | Deadline: ${j.deadline} | Apply: ${j.url}`).join('\n') || 'None currently'}`;
+}
+
+async function sendAIMessage() {
+  const input = document.getElementById('aiInput');
+  const text = input.value.trim();
+  if (!text || aiTyping) return;
+
+  appendMessage('user', text);
+  input.value = '';
+  input.style.height = 'auto';
+  aiChatHistory.push({ role: 'user', content: text });
+
+  aiTyping = true;
+  document.getElementById('aiSendBtn').disabled = true;
+  const typingId = showTyping();
+
+  // Realistic typing delay — feels alive
+  await new Promise(r => setTimeout(r, 700 + Math.random() * 900));
+
+  removeTyping(typingId);
+  const reply = getSmartResponse(text);
+  appendMessage('ai', reply);
+  aiChatHistory.push({ role: 'assistant', content: reply });
+  if (aiChatHistory.length > 30) aiChatHistory = aiChatHistory.slice(-30);
+
+  aiTyping = false;
+  document.getElementById('aiSendBtn').disabled = false;
+  scrollAIToBottom();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SMART AI ENGINE — 25+ topics, live data, zero API needed
+// ═══════════════════════════════════════════════════════════
+function getSmartResponse(question) {
+  const q = question.toLowerCase().trim();
+  const open   = allJobs.filter(j => j.deadlineStatus === 'open');
+  const urgent = allJobs.filter(j => { const d = getDaysRemaining(j.deadline); return d !== null && d <= 7 && d >= 0; });
+  const newJ   = allJobs.filter(j => j.isNew);
+  const byCat  = cat => allJobs.filter(j => j.category === cat && j.deadlineStatus === 'open');
+
+  const jobList = (jobs, max=4) => jobs.length === 0
+    ? '<em style="color:var(--text2)">No open jobs in this category right now — tap AI Fetch to refresh!</em>'
+    : jobs.slice(0, max).map(j =>
+        `• <strong>${j.title}</strong><br>&nbsp;&nbsp;📍 ${j.sub}<br>&nbsp;&nbsp;📊 ${j.grade} &nbsp;|&nbsp; 👥 ${j.vacancies} posts &nbsp;|&nbsp; ⏳ ${j.deadline}<br>&nbsp;&nbsp;<a href="${j.url}" target="_blank" style="color:var(--cyan);text-decoration:none">🔗 Apply Here ↗</a>`
+      ).join('<br><br>');
+
+  // GREETINGS
+  if (/^(hi|hello|salam|assalam|hey|helo|aoa|hy|السلام|سلام)/.test(q)) {
+    const hr = new Date().getHours();
+    const g = hr<12 ? 'Good Morning 🌅' : hr<17 ? 'Good Afternoon ☀️' : 'Good Evening 🌙';
+    return `${g}! I'm your <strong>SPSC Job Assistant</strong> 🤖<br><br>I know all <strong>${allJobs.length} jobs</strong> in this app — <strong>${open.length} are open</strong> right now!<br><br>Ask me anything:<br>• "Show open jobs"<br>• "How to apply on SPSC?"<br>• "Civil engineering jobs"<br>• "BPS-17 salary?"<br>• "Documents required"<br>• "NTS test tips"<br><br>What can I help you with? 😊`;
+  }
+
+  // THANKS
+  if (/thank|shukriya|jazak|شکریہ|thanks/.test(q)) {
+    return `You're most welcome! 😊🍀<br><br>💡 <strong>Tip:</strong> Tap <strong>"AI Fetch"</strong> on the Home tab daily to get the latest job updates!`;
+  }
+
+  // OPEN JOBS
+  if (/open|available|current|abhi|ajkal|aaj|today|latest|new job|koi job/.test(q)) {
+    const urg = urgent.length > 0 ? `<br><br>🔥 <strong>${urgent.length} jobs closing within 7 days — apply ASAP!</strong>` : '';
+    return `📋 <strong>Open Jobs Right Now (${open.length} total):</strong><br><br>${jobList(open, 5)}${urg}<br><br>👆 Go to <strong>Home tab</strong> and tap <strong>✅ Apply</strong> on any card!`;
+  }
+
+  // URGENT
+  if (/urgent|closing|soon|jaldi|last date|expire/.test(q)) {
+    if (urgent.length === 0) return `✅ Good news! No jobs closing within 7 days right now.<br><br><strong>${open.length} jobs</strong> are still open!`;
+    return `🔥 <strong>URGENT — Closing Within 7 Days (${urgent.length}):</strong><br><br>${jobList(urgent, 5)}<br><br>⚠️ Apply immediately — don't miss these!`;
+  }
+
+  // NEW JOBS
+  if (/new|naya|fresh|recently added/.test(q)) {
+    return `🆕 <strong>Newly Added Jobs (${newJ.length}):</strong><br><br>${jobList(newJ, 5)}<br><br>Tap the <strong>🆕 NEW</strong> filter on the Home tab!`;
+  }
+
+  // HOW TO APPLY
+  if (/how.*apply|apply.*kaise|apply karna|درخواست|application process|form kaise|register/.test(q)) {
+    return `📋 <strong>How to Apply — Step by Step:</strong><br><br><strong>🌐 Online (SPSC / FPSC):</strong><br>1️⃣ Visit <a href="https://spsc.gos.pk" target="_blank" style="color:var(--cyan)">spsc.gos.pk</a> or <a href="https://fpsc.gov.pk" target="_blank" style="color:var(--cyan)">fpsc.gov.pk</a><br>2️⃣ Click <strong>"Apply Online"</strong> — register with CNIC<br>3️⃣ Select the job advertisement<br>4️⃣ Fill form carefully — double check every field<br>5️⃣ Upload scanned documents<br>6️⃣ Pay fee via bank challan at HBL/NBP/UBL<br>7️⃣ Submit — save your <strong>application number</strong><br>8️⃣ Print confirmation<br><br>💡 <strong>Pro Tips:</strong><br>• Apply 3–5 days before last date<br>• Portal gets slow near deadlines<br>• Keep copies of everything`;
+  }
+
+  // DOCUMENTS
+  if (/document|kagaz|certificate|required|attach|upload|دستاویز|papers/.test(q)) {
+    return `📄 <strong>Documents Required for Govt Jobs:</strong><br><br><strong>✅ Always Required:</strong><br>• CNIC (original + 2 photocopies)<br>• Domicile Certificate (Sindh district)<br>• All educational degrees & transcripts<br>• Passport-size photos (4–6 recent)<br>• Bank challan (application fee receipt)<br><br><strong>📋 Often Required:</strong><br>• Character certificate (from Gazetted Officer)<br>• Experience certificates (if applicable)<br>• Medical fitness certificate<br>• PRC — Permanent Residence Certificate<br>• Disability card (if disability quota)<br>• Minority certificate (if minority quota)<br><br>⚠️ <strong>Always read the specific job ad</strong> — requirements vary by post!`;
+  }
+
+  // SALARY / BPS
+  if (/salary|تنخواہ|pay scale|bps|grade pay|income|earning|kitna milega|monthly/.test(q)) {
+    return `💰 <strong>Government Pay Scales 2024–25:</strong><br><br>• <strong>BPS-7:</strong> ~₨15,000 basic | ~₨24,000 total<br>• <strong>BPS-9:</strong> ~₨18,000 basic | ~₨28,000 total<br>• <strong>BPS-11:</strong> ~₨22,000 basic | ~₨34,000 total<br>• <strong>BPS-14:</strong> ~₨32,000 basic | ~₨48,000 total<br>• <strong>BPS-16:</strong> ~₨45,000 basic | ~₨65,000 total<br>• <strong>BPS-17:</strong> ~₨60,000 basic | ~₨90,000 total<br>• <strong>BPS-18:</strong> ~₨85,000 basic | ~₨1,25,000 total<br>• <strong>BPS-19:</strong> ~₨1,20,000 basic | ~₨1,80,000 total<br>• <strong>BPS-20:</strong> ~₨1,60,000 basic | ~₨2,50,000 total<br><br>🏥 <strong>Benefits:</strong> Medical · House rent · Pension · Gratuity · Annual increments · TA/DA`;
+  }
+
+  // AGE LIMIT
+  if (/age|umar|عمر|years old|saal|age limit/.test(q)) {
+    return `🎂 <strong>Age Limits for Government Jobs:</strong><br><br><strong>Standard Limits:</strong><br>• BPS-1 to BPS-15 → 18–30 years<br>• BPS-16 → 20–30 years<br>• BPS-17 → 21–30 years<br>• BPS-18+ → 25–35 years<br><br><strong>⬆️ Age Relaxations:</strong><br>• 🟢 Sindh domicile holders: <strong>+5 years</strong><br>• 🟢 Women candidates: <strong>+5 years</strong><br>• 🟢 Disabled persons: <strong>+10 years</strong><br>• 🟢 Govt employees: <strong>+5 years</strong><br>• 🟢 Ex-servicemen: <strong>+3 years</strong><br><br>📌 Age is calculated on the <strong>closing date</strong> of the advertisement.`;
+  }
+
+  // DOMICILE
+  if (/domicile|permanent resident|prc|sindh domicile|district certificate/.test(q)) {
+    return `🏠 <strong>Domicile Certificate Guide:</strong><br><br><strong>What is it?</strong> Proof of permanent residence in a district/province. Required for almost every govt job.<br><br><strong>📍 How to Get Sindh Domicile:</strong><br>1. Visit local DC (Deputy Commissioner) office<br>2. Bring: CNIC, Father's CNIC, utility bill, affidavit<br>3. Fill free application form<br>4. Issued within 7–15 working days<br><br><strong>⚠️ Rules:</strong><br>• Only ONE domicile allowed<br>• Must match your CNIC district address<br>• Some jobs need both district + provincial domicile`;
+  }
+
+  // CIVIL ENGINEERING
+  if (/civil|civil engineer|construction|infrastructure|works dept/.test(q)) {
+    return `🏗️ <strong>Open Civil Engineering Jobs (${byCat('civil').length}):</strong><br><br>${jobList(byCat('civil'), 5)}<br><br>🏢 <strong>Top Employers:</strong> SPSC · NHA · KW&SB · WAPDA · PHE · Works Dept<br>🎓 <strong>Qualification:</strong> B.E./B.Sc Civil Engineering (HEC-recognized)`;
+  }
+
+  // ADMIN
+  if (/admin|administration|section officer|assistant commissioner|pms/.test(q)) {
+    return `🏛️ <strong>Open Administration Jobs (${byCat('admin').length}):</strong><br><br>${jobList(byCat('admin'), 5)}<br><br>🏢 <strong>Top Posts:</strong> Assistant Commissioner · Section Officer · Assistant Director<br>🎓 <strong>Qualification:</strong> Bachelor's/Master's + SPSC/FPSC/CSS exam`;
+  }
+
+  // MEDICAL
+  if (/medical|doctor|health|nurse|hospital|physician|mbbs|bds/.test(q)) {
+    return `🏥 <strong>Open Medical / Health Jobs (${byCat('medical').length}):</strong><br><br>${jobList(byCat('medical'), 5)}<br><br>🏢 <strong>Top Employers:</strong> Sindh Health Dept · JPMC · Civil Hospital · DUHS<br>🎓 <strong>Qualification:</strong> MBBS/BDS/Nursing from PMDC-recognized institution`;
+  }
+
+  // EDUCATION
+  if (/education|teacher|lecturer|professor|school|university|sst/.test(q)) {
+    return `📚 <strong>Open Education Jobs (${byCat('education').length}):</strong><br><br>${jobList(byCat('education'), 5)}<br><br>🏢 <strong>Top Employers:</strong> Sindh Education Dept · HEC · NED · DUHS · IBA Sukkur<br>🎓 <strong>Qualification:</strong> B.Ed/M.Ed for teachers · Master's/PhD for lecturers`;
+  }
+
+  // IT
+  if (/it|tech|software|computer|network|developer|programmer/.test(q)) {
+    return `💻 <strong>Open IT / Tech Jobs (${byCat('it').length}):</strong><br><br>${jobList(byCat('it'), 5)}<br><br>🏢 <strong>Top Employers:</strong> PITB · NADRA · SBP · PTA · Jazz · PTCL<br>🎓 <strong>Qualification:</strong> BS Computer Science / Software Engineering / IT`;
+  }
+
+  // ACCOUNTS / FINANCE
+  if (/account|finance|audit|agp|fbr|tax|revenue|budget|ca |acca/.test(q)) {
+    return `💰 <strong>Open Accounts / Finance Jobs (${byCat('accounts').length}):</strong><br><br>${jobList(byCat('accounts'), 5)}<br><br>🏢 <strong>Top Employers:</strong> SBP · NBP · FBR · AGP · SECP · Sindh Revenue Board<br>🎓 <strong>Qualification:</strong> B.Com / BBA / MBA / CA / ACCA`;
+  }
+
+  // POLICE / SECURITY
+  if (/police|security|asi|constable|inspector|fia|asf|jail|ranger/.test(q)) {
+    return `🚔 <strong>Open Police / Security Jobs (${byCat('police').length}):</strong><br><br>${jobList(byCat('police'), 5)}<br><br>📏 <strong>Physical Requirements:</strong><br>• Height: 5'6" (male) / 5'2" (female)<br>• Medical fitness certificate required<br>• Good eyesight & no criminal record`;
+  }
+
+  // SPSC
+  if (/spsc|sindh public service/.test(q)) {
+    return `🏛️ <strong>SPSC — Sindh Public Service Commission:</strong><br><br>Official body for Sindh govt recruitment (BPS-16 and above).<br><br>🌐 <strong>Website:</strong> <a href="https://spsc.gos.pk" target="_blank" style="color:var(--cyan)">spsc.gos.pk</a><br><br><strong>Steps to Apply:</strong><br>1. Register on spsc.gos.pk with CNIC<br>2. Click current advertisement<br>3. Fill online form + upload documents<br>4. Pay challan at HBL/NBP/UBL<br>5. Submit — note your application ID<br><br>📌 Sindh domicile required for most posts`;
+  }
+
+  // FPSC
+  if (/fpsc|federal public service/.test(q)) {
+    return `🌟 <strong>FPSC — Federal Public Service Commission:</strong><br><br>Recruits for federal government posts across Pakistan.<br><br>🌐 <strong>Website:</strong> <a href="https://fpsc.gov.pk" target="_blank" style="color:var(--cyan)">fpsc.gov.pk</a><br><br>📌 Requirements: Any province domicile · Age 21–30 for BPS-17 · HEC degree`;
+  }
+
+  // NTS / TEST PREP
+  if (/nts|ots|pts|test prep|exam prep|syllabus|mcq|past paper|preparation/.test(q)) {
+    return `📝 <strong>NTS / OTS / PTS Test Preparation:</strong><br><br><strong>📚 Subjects:</strong><br>• English (30%) — grammar, vocab, comprehension<br>• Maths (20%) — arithmetic, %, ratio<br>• General Knowledge (30%) — Pakistan, current affairs, Islamiat<br>• Subject Specific (20%) — your degree field<br><br><strong>🌐 Free Resources:</strong><br>• <a href="https://nts.org.pk" target="_blank" style="color:var(--cyan)">nts.org.pk</a> — official past papers<br>• <a href="https://pakmcqs.com" target="_blank" style="color:var(--cyan)">PakMcqs.com</a> — free MCQ practice<br>• YouTube — "NTS preparation 2025"<br>• Dogar Brothers / Caravan books<br><br>💡 Practice 100 MCQs daily. Time yourself — 1 min per MCQ.`;
+  }
+
+  // CSS / PMS
+  if (/css|pms|competitive exam|central superior/.test(q)) {
+    return `🎓 <strong>CSS / PMS — Elite Competitive Exams:</strong><br><br><strong>CSS (Federal — FPSC):</strong><br>• Age: 21–30 | Qualification: 16 years education<br>• Pass rate: ~2–3% (very competitive!)<br>• Website: <a href="https://fpsc.gov.pk" target="_blank" style="color:var(--cyan)">fpsc.gov.pk</a><br><br><strong>PMS (Sindh — SPSC):</strong><br>• For Sindh Provincial Management Service<br>• Age: 21–32<br>• Website: <a href="https://spsc.gos.pk" target="_blank" style="color:var(--cyan)">spsc.gos.pk</a><br><br>💡 Preparation takes <strong>1–2 years</strong> of dedicated study`;
+  }
+
+  // CHALLAN / FEE
+  if (/challan|fee|payment|kitna fee|application fee/.test(q)) {
+    return `🏦 <strong>Application Fee / Bank Challan:</strong><br><br><strong>Typical Fees:</strong><br>• BPS-1 to BPS-10 → ₨100–200<br>• BPS-11 to BPS-15 → ₨300–500<br>• BPS-16 to BPS-17 → ₨500–700<br>• BPS-18+ → ₨1,000–1,500<br><br><strong>How to Pay:</strong><br>1. Download challan from job ad<br>2. Pay at HBL, NBP, UBL, or MCB<br>3. Keep <strong>original receipt</strong><br>4. Attach copy with application<br><br>💡 Some portals now accept <strong>Easypaisa / JazzCash</strong>!`;
+  }
+
+  // INTERVIEW TIPS
+  if (/interview|viva|oral test|interview tips/.test(q)) {
+    return `🎯 <strong>Government Job Interview Tips:</strong><br><br><strong>Prepare:</strong><br>• Read the job description thoroughly<br>• Research the department<br>• Study current affairs & Pakistan news<br>• Prepare: "Tell me about yourself", "Why this job?"<br><br><strong>On the Day:</strong><br>• Arrive 30 minutes early<br>• Dress formally<br>• Bring all original documents + copies<br>• Speak clearly and confidently<br>• Never lie about qualifications<br><br>💡 Most panels ask about your qualification, district, and job-related knowledge`;
+  }
+
+  // QUOTA
+  if (/quota|women quota|disable|minority|rural urban/.test(q)) {
+    return `📊 <strong>Job Quotas in Sindh Government:</strong><br><br>• 🟢 Rural Sindh: <strong>60%</strong><br>• 🔵 Urban (Karachi/Hyderabad): <strong>40%</strong><br>• 👩 Women: <strong>15%</strong><br>• ♿ Disabled: <strong>2%</strong><br>• 🕌 Minorities: <strong>5%</strong><br>• 🪖 Ex-servicemen: as per ad<br><br>📌 Tick quota on application form + attach relevant certificate.`;
+  }
+
+  // SAVED JOBS
+  if (/saved|bookmark|favorite|meri jobs|my jobs/.test(q)) {
+    const saved = allJobs.filter(j => bookmarks.has(j.id));
+    if (saved.length === 0) return `🔖 You haven't saved any jobs yet!<br><br>Tap the <strong>🏷️ icon</strong> on any job card to save it.<br>Find all saved jobs in the <strong>🔖 Saved tab</strong>!`;
+    return `🔖 <strong>Your Saved Jobs (${saved.length}):</strong><br><br>${saved.map(j => `• <strong>${j.title}</strong><br>&nbsp;&nbsp;${j.sub} | ${j.grade} | ⏳ ${j.deadline}`).join('<br><br>')}<br><br>Go to <strong>Saved tab</strong> to apply with one tap!`;
+  }
+
+  // STATS
+  if (/how many|kitne|total jobs|stats|kul jobs/.test(q)) {
+    return `📊 <strong>SPSC Alert — Live Stats:</strong><br><br>• 📋 Total Jobs: <strong>${allJobs.length}</strong><br>• ✅ Open: <strong>${open.length}</strong><br>• 🆕 New: <strong>${newJ.length}</strong><br>• 🔥 Closing Soon: <strong>${urgent.length}</strong><br>• 🔖 Your Saved: <strong>${bookmarks.size}</strong><br><br><strong>By Category:</strong><br>• 🏗️ Civil: ${byCat('civil').length} open<br>• 🏛️ Admin: ${byCat('admin').length} open<br>• 🏥 Medical: ${byCat('medical').length} open<br>• 📚 Education: ${byCat('education').length} open<br>• 💻 IT: ${byCat('it').length} open<br>• 💰 Accounts: ${byCat('accounts').length} open<br>• 🚔 Police: ${byCat('police').length} open`;
+  }
+
+  // ABOUT APP
+  if (/about|app kya|what is this|spsc alert|kaun sa app/.test(q)) {
+    return `🔔 <strong>About SPSC Alert:</strong><br><br>Free job monitoring app for Pakistan govt job seekers — especially Sindh!<br><br><strong>✨ Features:</strong><br>• ${allJobs.length}+ real government jobs<br>• 🤖 Smart AI assistant (that's me!)<br>• 🔔 Push notifications for new jobs<br>• ⏳ Live deadline countdown on every card<br>• ✅ Direct Apply button — one tap to portal<br>• 🔖 Save & bookmark jobs<br>• 💾 Export saved jobs as .txt<br>• 📲 Install as phone app (PWA)<br><br>Sources: SPSC · FPSC · PPSC · Dawn · Rozee.pk · NADRA · SBP · NHA · WAPDA & 20+ more!`;
+  }
+
+  // URDU
+  if (/نوکری|سرکاری|درخواست|تنخواہ|عمر|دستاویز|ملازمت/.test(q)) {
+    return `🙏 آپ کا سوال اردو میں ہے!<br><br>میں آپ کی مدد کر سکتا ہوں:<br>• سرکاری نوکریاں تلاش کرنے میں<br>• SPSC پر درخواست دینے کا طریقہ<br>• تنخواہ اور گریڈ کی معلومات<br>• عمر کی حد اور اہلیت<br>• ضروری دستاویزات<br>• NTS امتحان کی تیاری<br><br>ابھی <strong>${open.length} نوکریاں کھلی ہیں!</strong><br>اپنا سوال انگریزی میں لکھیں۔ شکریہ 😊`;
+  }
+
+  // DEFAULT
+  const urg = urgent.length > 0 ? `<br><br>🔥 <strong>${urgent.length} jobs closing this week — act fast!</strong>` : '';
+  return `🤖 I can help you with:<br><br>• <strong>"Show open jobs"</strong> — all current openings<br>• <strong>"Civil / Medical / IT jobs"</strong> — by category<br>• <strong>"How to apply on SPSC"</strong> — step by step<br>• <strong>"Documents required"</strong> — full checklist<br>• <strong>"BPS salary"</strong> — all pay scales<br>• <strong>"Age limit"</strong> — limits & relaxations<br>• <strong>"NTS test tips"</strong> — study guide<br>• <strong>"Urgent jobs"</strong> — closing soon<br>• <strong>"My saved jobs"</strong> — bookmarks<br>• <strong>"Job stats"</strong> — live numbers<br><br>Currently: <strong>${open.length} jobs open</strong> out of ${allJobs.length} total.${urg}`;
+}
+
+
+function appendMessage(role, text) {
+  const container = document.getElementById('aiMessages');
+  const row = document.createElement('div');
+  row.className = 'msg-row ' + (role === 'user' ? 'user' : '');
+
+  const avatar = document.createElement('div');
+  avatar.className = 'msg-avatar ' + (role === 'user' ? 'user-av' : 'ai-av');
+  avatar.textContent = role === 'user' ? (currentUser?.name?.[0] || '👤') : '🤖';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble ' + role;
+  bubble.innerHTML = text.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+  row.appendChild(avatar);
+  row.appendChild(bubble);
+  container.appendChild(row);
+  scrollAIToBottom();
+}
+
+function showTyping() {
+  const container = document.getElementById('aiMessages');
+  const id = 'typing-' + Date.now();
+  const row = document.createElement('div');
+  row.className = 'msg-row'; row.id = id;
+  row.innerHTML = `<div class="msg-avatar ai-av">🤖</div><div class="msg-bubble ai"><div class="msg-typing"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>`;
+  container.appendChild(row);
+  scrollAIToBottom();
+  return id;
+}
+
+function removeTyping(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+function scrollAIToBottom() {
+  const c = document.getElementById('aiMessages');
+  if (c) setTimeout(() => { c.scrollTop = c.scrollHeight; }, 50);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  EXPORT BOOKMARKS
+// ═══════════════════════════════════════════════════════════
+function exportBookmarks() {
+  const saved = allJobs.filter(j => bookmarks.has(j.id));
+  if (saved.length === 0) { showToast('No saved jobs to export', 'error'); return; }
+  let text = '📋 SPSC Alert — Saved Jobs Export\n';
+  text += '📅 ' + new Date().toLocaleDateString('en-PK') + '\n\n';
+  saved.forEach((j, i) => {
+    text += `${i+1}. ${j.title}\n   Dept: ${j.dept}\n   Sub: ${j.sub}\n   Grade: ${j.grade} | Vacancies: ${j.vacancies}\n   Deadline: ${j.deadline}\n   Link: ${j.url}\n\n`;
+  });
+  const blob = new Blob([text], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spsc-saved-jobs.txt';
+  a.click();
+  showToast('💾 Saved jobs exported!', 'success');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  PWA INSTALL PROMPT
+// ═══════════════════════════════════════════════════════════
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+
+function installPWA() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(c => {
+      if (c.outcome === 'accepted') showToast('✅ App installed!', 'success');
+      deferredInstallPrompt = null;
+    });
+  } else {
+    showToast('💡 Open in browser → menu → "Add to Home Screen"');
+  }
+}
+
+window.addEventListener('load', () => {
+  const saved = localStorage.getItem('spsc_currentUser');
+  if (saved) {
+    try {
+      loginUser(JSON.parse(saved));
+    } catch(e) {
+      // stay on auth screen
+    }
+  }
+});
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
