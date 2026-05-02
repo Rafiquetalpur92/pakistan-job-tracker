@@ -288,6 +288,105 @@ body {
 .admin-unlock-btn { width:100%; background:linear-gradient(135deg,var(--accent),#2563eb); border:none; border-radius:10px; padding:13px; color:#fff; font-family:'Outfit',sans-serif; font-weight:700; font-size:15px; cursor:pointer; margin-bottom:8px; transition: all 0.2s; }
 .admin-unlock-btn:hover { transform:translateY(-1px); }
 
+/* ── ADMIN TABS ── */
+.admin-tabs { display:flex; background:var(--bg2); border-radius:10px; padding:3px; gap:3px; margin-bottom:16px; }
+.admin-tab-btn { flex:1; padding:8px 4px; text-align:center; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; color:var(--text2); border:none; background:transparent; font-family:'Space Grotesk',sans-serif; transition:all 0.2s; }
+.admin-tab-btn.active { background:var(--accent); color:#fff; }
+
+/* ── JOB MANAGER ── */
+.jm-toolbar { display:flex; gap:8px; margin-bottom:12px; }
+.jm-btn { flex:1; background:var(--surface2); border:1px solid var(--border2); border-radius:9px; padding:9px 6px; color:var(--text); font-size:11px; font-weight:600; cursor:pointer; font-family:'Space Grotesk',sans-serif; transition:all 0.2s; text-align:center; }
+.jm-btn:hover { border-color:var(--accent); color:var(--accent); }
+.jm-btn.primary { background:linear-gradient(135deg,var(--accent),#2563eb); border-color:transparent; color:#fff; }
+.jm-btn.danger  { background:rgba(239,68,68,0.1); border-color:rgba(239,68,68,0.3); color:var(--red); }
+.jm-search { width:100%; background:var(--bg2); border:1px solid var(--border2); border-radius:9px; padding:9px 12px; color:var(--text); font-family:'Space Grotesk',sans-serif; font-size:13px; outline:none; margin-bottom:10px; }
+.jm-search:focus { border-color:var(--accent); }
+.jm-list { max-height:220px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; }
+.jm-item { background:var(--bg2); border:1px solid var(--border2); border-radius:10px; padding:10px 12px; display:flex; align-items:center; gap:8px; }
+.jm-item-info { flex:1; min-width:0; }
+.jm-item-title { font-size:12px; font-weight:700; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.jm-item-sub { font-size:10px; color:var(--text2); margin-top:2px; }
+.jm-item-actions { display:flex; gap:5px; flex-shrink:0; }
+.jm-icon-btn { width:28px; height:28px; border:none; border-radius:7px; cursor:pointer; font-size:13px; display:flex; align-items:center; justify-content:center; transition:all 0.15s; }
+.jm-edit-btn  { background:rgba(59,130,246,0.15); color:var(--accent); }
+.jm-del-btn   { background:rgba(239,68,68,0.12); color:var(--red); }
+.jm-status-badge { font-size:9px; font-weight:700; padding:2px 6px; border-radius:20px; }
+.jm-open   { background:rgba(16,185,129,0.15); color:var(--green); }
+.jm-closed { background:rgba(255,255,255,0.07); color:var(--text2); }
+
+/* ── JOB FORM MODAL ── */
+.jf-overlay { position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,0.92); backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:center; padding:16px; opacity:0; pointer-events:none; transition:opacity 0.25s; }
+.jf-overlay.open { opacity:1; pointer-events:all; }
+.jf-modal { background:var(--surface); border:1px solid rgba(59,130,246,0.25); border-radius:20px; padding:22px 18px; width:100%; max-width:420px; max-height:92vh; overflow-y:auto; position:relative; }
+.jf-title { font-family:'Outfit',sans-serif; font-size:16px; font-weight:800; margin-bottom:14px; }
+.jf-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.jf-group { margin-bottom:10px; }
+.jf-label { display:block; font-size:10px; font-weight:700; color:var(--text2); letter-spacing:0.5px; text-transform:uppercase; margin-bottom:4px; }
+.jf-input, .jf-select { width:100%; background:var(--bg2); border:1px solid var(--border2); border-radius:8px; padding:9px 11px; color:var(--text); font-family:'Space Grotesk',sans-serif; font-size:13px; outline:none; transition:border-color 0.2s; }
+.jf-input:focus, .jf-select:focus { border-color:var(--accent); }
+.jf-select option { background:var(--surface); }
+.jf-actions { display:flex; gap:8px; margin-top:14px; }
+.jf-save { flex:1; background:linear-gradient(135deg,var(--accent),#2563eb); border:none; border-radius:9px; padding:12px; color:#fff; font-family:'Outfit',sans-serif; font-weight:700; font-size:14px; cursor:pointer; }
+.jf-cancel { background:var(--surface2); border:1px solid var(--border2); border-radius:9px; padding:12px 16px; color:var(--text2); font-family:'Space Grotesk',sans-serif; font-size:13px; cursor:pointer; }
+
+/* ── JSON IMPORT ── */
+.ji-area { width:100%; background:var(--bg2); border:1px solid var(--border2); border-radius:9px; padding:10px 12px; color:var(--text); font-family:monospace; font-size:11px; resize:vertical; min-height:100px; outline:none; margin-bottom:8px; }
+.ji-area:focus { border-color:var(--accent); }
+.ji-hint { font-size:10px; color:var(--text2); line-height:1.6; margin-bottom:10px; }
+
+/* ── FEEDBACK SYSTEM ── */
+.feedback-btn {
+  width:100%; background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(59,130,246,0.1));
+  border:1px solid rgba(139,92,246,0.3); border-radius:14px; padding:14px 16px;
+  display:flex; align-items:center; gap:12px; cursor:pointer; margin-bottom:10px;
+  transition:all 0.2s; font-family:'Space Grotesk',sans-serif;
+}
+.feedback-btn:hover { border-color:var(--purple); transform:translateY(-1px); }
+.feedback-overlay {
+  position:fixed; inset:0; z-index:10001; background:rgba(0,0,0,0.9);
+  backdrop-filter:blur(12px); display:flex; align-items:center; justify-content:center;
+  padding:20px; opacity:0; pointer-events:none; transition:opacity 0.3s;
+}
+.feedback-overlay.open { opacity:1; pointer-events:all; }
+.feedback-modal {
+  background:var(--surface); border:1px solid rgba(139,92,246,0.3); border-radius:24px;
+  padding:26px 22px; width:100%; max-width:400px; max-height:90vh; overflow-y:auto;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6); position:relative;
+}
+.fb-star { font-size:28px; cursor:pointer; transition:transform 0.15s; padding:4px; }
+.fb-star:hover, .fb-star.active { transform:scale(1.2); }
+.fb-textarea { width:100%; background:var(--bg2); border:1px solid var(--border2); border-radius:10px; padding:12px 14px; color:var(--text); font-family:'Space Grotesk',sans-serif; font-size:13px; resize:vertical; min-height:90px; outline:none; transition:border-color 0.2s; }
+.fb-textarea:focus { border-color:var(--purple); }
+.fb-submit { width:100%; background:linear-gradient(135deg,var(--purple),var(--accent)); border:none; border-radius:10px; padding:13px; color:#fff; font-family:'Outfit',sans-serif; font-weight:700; font-size:15px; cursor:pointer; margin-top:12px; transition:all 0.2s; }
+.fb-submit:hover { transform:translateY(-1px); }
+.adm-fb-card { background:var(--bg2); border:1px solid var(--border2); border-radius:12px; padding:12px; margin-bottom:8px; }
+.adm-fb-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+.adm-fb-stars { color:#f59e0b; font-size:12px; }
+.adm-fb-time { font-size:10px; color:var(--text2); }
+.adm-fb-user { font-size:11px; font-weight:700; color:var(--cyan); margin-bottom:4px; }
+.adm-fb-text { font-size:12px; color:var(--text); line-height:1.6; }
+.adm-fb-type { display:inline-block; font-size:9px; font-weight:700; padding:2px 7px; border-radius:20px; margin-bottom:5px; }
+.adm-fb-type.bug { background:rgba(239,68,68,0.15); color:var(--red); }
+.adm-fb-type.feature { background:rgba(59,130,246,0.15); color:var(--accent); }
+.adm-fb-type.general { background:rgba(16,185,129,0.15); color:var(--green); }
+.adm-fb-type.donation { background:rgba(245,158,11,0.15); color:var(--amber); }
+.fb-type-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+.fb-type-btn { background:var(--surface2); border:1px solid var(--border2); border-radius:9px; padding:9px; text-align:center; font-size:12px; font-weight:600; color:var(--text2); cursor:pointer; font-family:'Space Grotesk',sans-serif; transition:all 0.2s; }
+.fb-type-btn.active { border-color:var(--purple); background:rgba(139,92,246,0.15); color:var(--purple); }
+.adm-fb-summary { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:14px; }
+.adm-fb-sum-box { background:var(--bg2); border:1px solid var(--border2); border-radius:12px; padding:10px; text-align:center; }
+.adm-fb-sum-num { font-family:'Outfit',sans-serif; font-size:22px; font-weight:800; color:var(--purple); }
+.adm-fb-sum-lbl { font-size:9px; color:var(--text2); margin-top:1px; }
+
+/* ── ADMIN CONSOLE ── */
+#adminConsoleOutput::-webkit-scrollbar { width:4px; }
+#adminConsoleOutput::-webkit-scrollbar-thumb { background:rgba(16,185,129,0.3); border-radius:2px; }
+#adminConsoleInput:focus { border-color:rgba(16,185,129,0.6) !important; box-shadow:0 0 0 2px rgba(16,185,129,0.1); }
+.console-line-out { color:#a3e635; }
+.console-line-err { color:#ef4444; }
+.console-line-inf { color:#06b6d4; }
+.console-line-log { color:#94adc8; }
+
 /* ═══════════════════════════════════
    MAIN APP
 ═══════════════════════════════════ */
@@ -1999,7 +2098,7 @@ body {
         <div style="background:rgba(0,0,0,0.2);border-radius:12px;padding:14px;margin-bottom:12px;text-align:center;">
           <div style="font-size:10px;color:var(--text2);letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:6px;">📱 Easypaisa / JazzCash</div>
           <div style="font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;color:#10b981;letter-spacing:3px;">0333-7580826</div>
-          <div style="font-size:11px;color:var(--text2);margin-top:3px;">Rafique Talpur · Khairpur, Sindh</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px;">MEER SAJJAD HUSSAIN TALPUR · Khairpur, Sindh</div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
           <button onclick="copyEasypaisa()" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.35);border-radius:10px;padding:10px;color:#10b981;font-weight:700;font-size:12px;cursor:pointer;font-family:'Outfit',sans-serif;">📋 Copy Number</button>
@@ -2014,6 +2113,17 @@ body {
         <div style="text-align:center;margin-top:10px;font-size:11px;color:var(--text2);">
           🙏 جزاک اللہ خیر — Every rupee helps keep this free for all!
         </div>
+      </div>
+
+      <!-- ── SEND FEEDBACK ── -->
+      <div class="section-label" style="margin-top:20px">💬 Send Feedback</div>
+      <div class="feedback-btn" onclick="openFeedback()">
+        <div style="font-size:26px;">📝</div>
+        <div>
+          <div style="font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;">Share Your Feedback</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:2px;">Rate the app · Report bugs · Request features</div>
+        </div>
+        <div style="margin-left:auto;color:var(--text2);font-size:14px;">›</div>
       </div>
 
       <!-- Hidden admin access — tiny invisible text at the bottom -->
@@ -2126,6 +2236,7 @@ body {
         <div style="font-size:40px;margin-bottom:8px;">🔐</div>
         <div style="font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;">Admin Access</div>
         <div style="font-size:12px;color:var(--text2);margin-top:4px;">Enter your 4-digit PIN</div>
+        <div id="adminEmailHint" style="font-size:10px;margin-top:6px;padding:4px 12px;background:rgba(59,130,246,0.08);border-radius:20px;display:inline-block;"></div>
       </div>
       <input class="admin-pin-input" type="password" id="adminPinInput" maxlength="4" placeholder="••••"
         onkeydown="if(event.key==='Enter')checkAdminPin()">
@@ -2135,48 +2246,299 @@ body {
 
     <!-- DASHBOARD (shown after correct PIN) -->
     <div id="adminDashboard" style="display:none;">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
-        <div style="font-size:26px;">📊</div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        <div style="font-size:24px;">📊</div>
         <div>
           <div style="font-family:'Outfit',sans-serif;font-size:16px;font-weight:800;">Admin Dashboard</div>
           <div style="font-size:11px;color:var(--text2);">Only you see this · Rafique Talpur</div>
         </div>
       </div>
 
-      <div class="admin-stat-grid">
-        <div class="admin-stat-box">
-          <div class="admin-stat-num" id="adm-visits">—</div>
-          <div class="admin-stat-lbl">👁️ Total Visits</div>
+      <!-- Admin Tabs -->
+      <div class="admin-tabs" style="flex-wrap:wrap;gap:4px;">
+        <button class="admin-tab-btn active" id="admTab-stats" onclick="switchAdminTab('stats')">📊 Stats</button>
+        <button class="admin-tab-btn" id="admTab-jobs" onclick="switchAdminTab('jobs')">💼 Jobs</button>
+        <button class="admin-tab-btn" id="admTab-feedback" onclick="switchAdminTab('feedback')">💬 Feedback</button>
+        <button class="admin-tab-btn" id="admTab-import" onclick="switchAdminTab('import')">📥 Import</button>
+        <button class="admin-tab-btn" id="admTab-console" onclick="switchAdminTab('console')" style="background:rgba(16,185,129,0.1);color:var(--green);">🖥️ Console</button>
+      </div>
+
+      <!-- STATS PANEL -->
+      <div id="admPanel-stats">
+        <div class="admin-stat-grid">
+          <div class="admin-stat-box">
+            <div class="admin-stat-num" id="adm-visits">—</div>
+            <div class="admin-stat-lbl">👁️ Total Visits</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="admin-stat-num" id="adm-today">—</div>
+            <div class="admin-stat-lbl">📅 Today</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="admin-stat-num" id="adm-users">—</div>
+            <div class="admin-stat-lbl">👤 Signups</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="admin-stat-num" id="adm-bookmarks">—</div>
+            <div class="admin-stat-lbl">🔖 Bookmarks</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="admin-stat-num" id="adm-totalJobs">—</div>
+            <div class="admin-stat-lbl">💼 Total Jobs</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="admin-stat-num" id="adm-openJobs">—</div>
+            <div class="admin-stat-lbl">✅ Open Jobs</div>
+          </div>
         </div>
-        <div class="admin-stat-box">
-          <div class="admin-stat-num" id="adm-today">—</div>
-          <div class="admin-stat-lbl">📅 Today</div>
+        <div style="font-size:10px;font-weight:700;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">📋 Activity Log</div>
+        <div class="admin-log" id="adminLog">Loading...</div>
+        <div style="margin-top:12px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:12px;padding:12px;">
+          <div style="font-size:11px;font-weight:700;color:#10b981;margin-bottom:5px;">💚 Donation Account</div>
+          <div style="font-size:13px;color:var(--text);font-family:'Outfit',sans-serif;font-weight:700;">MEER SAJJAD HUSSAIN TALPUR</div>
+          <div style="font-size:12px;color:#10b981;font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:2px;margin-top:3px;">0333-7580826</div>
+          <div style="font-size:10px;color:var(--text2);margin-top:2px;">Easypaisa / JazzCash · Check app for transfers</div>
+          <div id="adm-feedback-count-inline" style="margin-top:6px;font-size:11px;color:var(--purple);font-weight:600;"></div>
         </div>
-        <div class="admin-stat-box">
-          <div class="admin-stat-num" id="adm-users">—</div>
-          <div class="admin-stat-lbl">👤 Signups</div>
+        <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button onclick="adminResetToday()" style="background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:10px;color:var(--text2);font-size:12px;cursor:pointer;font-family:'Space Grotesk',sans-serif;">🗑️ Reset Today</button>
+          <button onclick="adminExportLog()" style="background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:10px;color:var(--text2);font-size:12px;cursor:pointer;font-family:'Space Grotesk',sans-serif;">📥 Export Log</button>
         </div>
-        <div class="admin-stat-box">
-          <div class="admin-stat-num" id="adm-bookmarks">—</div>
-          <div class="admin-stat-lbl">🔖 Bookmarks</div>
+        <div style="text-align:center;margin-top:10px;font-size:10px;color:rgba(255,255,255,0.2);">🔒 Private · Hidden from all users</div>
+      </div>
+
+      <!-- JOBS MANAGER PANEL -->
+      <div id="admPanel-jobs" style="display:none;">
+        <div class="jm-toolbar">
+          <button class="jm-btn primary" onclick="openJobForm()">➕ Add Job</button>
+          <button class="jm-btn danger" onclick="adminResetJobs()">🔄 Reset to Default</button>
+        </div>
+        <input class="jm-search" id="jmSearch" placeholder="🔍 Search jobs to manage..." oninput="renderAdminJobList()">
+        <div style="font-size:10px;color:var(--text2);margin-bottom:8px;" id="jmCount">Loading...</div>
+        <div class="jm-list" id="jmList">Loading...</div>
+      </div>
+
+      <!-- FEEDBACK PANEL -->
+      <div id="admPanel-feedback" style="display:none;">
+        <div class="adm-fb-summary">
+          <div class="adm-fb-sum-box">
+            <div class="adm-fb-sum-num" id="adm-fb-total">0</div>
+            <div class="adm-fb-sum-lbl">Total</div>
+          </div>
+          <div class="adm-fb-sum-box">
+            <div class="adm-fb-sum-num" id="adm-fb-avg" style="color:var(--amber)">—</div>
+            <div class="adm-fb-sum-lbl">Avg Rating</div>
+          </div>
+          <div class="adm-fb-sum-box">
+            <div class="adm-fb-sum-num" id="adm-fb-new" style="color:var(--green)">0</div>
+            <div class="adm-fb-sum-lbl">New Today</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+          <button class="jm-btn active" id="fbFilter-all" onclick="filterAdminFeedback('all')" style="flex:1;font-size:10px;">All</button>
+          <button class="jm-btn" id="fbFilter-bug" onclick="filterAdminFeedback('bug')" style="flex:1;font-size:10px;">🐛 Bugs</button>
+          <button class="jm-btn" id="fbFilter-feature" onclick="filterAdminFeedback('feature')" style="flex:1;font-size:10px;">✨ Feature</button>
+          <button class="jm-btn" id="fbFilter-general" onclick="filterAdminFeedback('general')" style="flex:1;font-size:10px;">💬 General</button>
+        </div>
+        <div id="admFbList" style="max-height:280px;overflow-y:auto;">
+          <div style="text-align:center;padding:30px;color:var(--text2);font-size:12px;">No feedback yet</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button onclick="exportFeedback()" class="jm-btn" style="flex:1;font-size:11px;">📤 Export</button>
+          <button onclick="clearAllFeedback()" class="jm-btn danger" style="flex:1;font-size:11px;">🗑️ Clear All</button>
         </div>
       </div>
 
-      <div style="font-size:10px;font-weight:700;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">📋 Activity Log</div>
-      <div class="admin-log" id="adminLog">Loading...</div>
-
-      <div style="margin-top:14px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:12px;padding:12px;">
-        <div style="font-size:11px;font-weight:700;color:#10b981;margin-bottom:5px;">💚 Your Easypaisa</div>
-        <div style="font-size:12px;color:var(--text);font-family:'Outfit',sans-serif;font-weight:700;">0333-7580826</div>
-        <div style="font-size:10px;color:var(--text2);margin-top:2px;">Check Easypaisa app for incoming transfers</div>
+      <!-- IMPORT PANEL -->
+      <div id="admPanel-import" style="display:none;">
+        <!-- File upload zone -->
+        <div onclick="document.getElementById('jiFileInput').click()"
+          style="border:2px dashed rgba(59,130,246,0.35);border-radius:12px;padding:16px;text-align:center;cursor:pointer;margin-bottom:12px;background:rgba(59,130,246,0.04);transition:all 0.2s;"
+          onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='rgba(59,130,246,0.35)'">
+          <div style="font-size:26px;margin-bottom:6px;">📂</div>
+          <div style="font-size:12px;font-weight:700;color:var(--accent);">Click to Upload JSON File</div>
+          <div style="font-size:10px;color:var(--text2);margin-top:3px;">Duplicates are auto-skipped by title+department</div>
+          <input type="file" id="jiFileInput" accept=".json" style="display:none" onchange="importFromFile(this)">
+        </div>
+        <div style="text-align:center;font-size:10px;color:var(--text2);margin-bottom:8px;letter-spacing:1px;">— OR PASTE JSON BELOW —</div>
+        <div class="ji-hint">
+          Paste a JSON array of jobs. Each job needs:<br>
+          <code style="color:var(--cyan)">title, dept, sub, category, grade, vacancies, deadline, url</code><br>
+          <strong style="color:var(--amber)">Categories:</strong> civil · admin · medical · education · it · accounts · police
+        </div>
+        <textarea class="ji-area" id="jiJsonInput" placeholder='[{"title":"Assistant Engineer BPS-17","dept":"SPSC — Ad No. 05/2026","sub":"PHE Sindh","category":"civil","grade":"BPS-17","vacancies":"12","deadline":"20 Jun 2026","url":"https://spsc.gos.pk"}]'></textarea>
+        <div style="display:flex;gap:8px;">
+          <button class="jm-btn primary" style="padding:11px;" onclick="importJobsFromJSON()">📥 Import</button>
+          <button class="jm-btn" style="padding:11px;" onclick="document.getElementById('jiJsonInput').value='';document.getElementById('jiResult').style.display='none';document.getElementById('jiDupeList').style.display='none'">🗑️ Clear</button>
+          <button class="jm-btn" style="padding:11px;" onclick="exportJobsAsJSON()">📤 Export All</button>
+        </div>
+        <div id="jiResult" style="margin-top:10px;font-size:12px;display:none;line-height:1.7;"></div>
+        <div id="jiDupeList" style="display:none;margin-top:4px;font-size:10px;color:var(--amber);background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.2);border-radius:8px;padding:8px;line-height:1.7;"></div>
+        <div style="margin-top:12px;padding:12px;background:var(--bg2);border-radius:10px;border:1px solid var(--border2);">
+          <div style="font-size:10px;font-weight:700;color:var(--text2);margin-bottom:6px;letter-spacing:0.5px;">📋 QUICK ADD TEMPLATE</div>
+          <div style="font-size:10px;color:var(--text2);line-height:1.8;">Copy template → fill in → paste above → Import</div>
+          <button class="jm-btn" style="margin-top:8px;font-size:10px;" onclick="copyImportTemplate()">📋 Copy Template</button>
+        </div>
       </div>
 
-      <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button onclick="adminResetToday()" style="background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:10px;color:var(--text2);font-size:12px;cursor:pointer;font-family:'Space Grotesk',sans-serif;">🗑️ Reset Today</button>
-        <button onclick="adminExportLog()" style="background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:10px;color:var(--text2);font-size:12px;cursor:pointer;font-family:'Space Grotesk',sans-serif;">📥 Export Log</button>
+      <!-- CONSOLE PANEL -->
+      <div id="admPanel-console" style="display:none;">
+        <div style="font-size:10px;color:var(--green);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">🖥️ Live App Console</div>
+        <div id="adminConsoleOutput"
+          style="background:#050c14;border:1px solid rgba(16,185,129,0.25);border-radius:10px;padding:10px 12px;min-height:180px;max-height:260px;overflow-y:auto;font-family:monospace;font-size:11px;line-height:1.8;color:#a3e635;margin-bottom:8px;word-break:break-all;">
+          <div style="color:rgba(163,230,53,0.4);">SPSC Alert Admin Console v1.0</div>
+          <div style="color:rgba(163,230,53,0.4);">Type JS commands below. Output appears here.</div>
+          <div style="color:rgba(163,230,53,0.25);">──────────────────────────────────</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span style="color:var(--green);font-family:monospace;font-size:13px;flex-shrink:0;">❯</span>
+          <input id="adminConsoleInput"
+            style="flex:1;background:#050c14;border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:9px 12px;color:#a3e635;font-family:monospace;font-size:12px;outline:none;"
+            placeholder="Enter JS expression or command..."
+            onkeydown="if(event.key==='Enter')runAdminConsole();if(event.key==='ArrowUp')consoleHistNav(-1);if(event.key==='ArrowDown')consoleHistNav(1);">
+          <button onclick="runAdminConsole()"
+            style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:9px 14px;color:var(--green);font-family:'Outfit',sans-serif;font-weight:700;font-size:12px;cursor:pointer;">Run</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+          <button onclick="consoleQuick('localStorage.length + \" keys in storage\"')" class="jm-btn" style="font-size:9px;padding:5px 8px;">🗄️ Storage info</button>
+          <button onclick="consoleQuick('Object.keys(JSON.parse(localStorage.getItem(\"spsc_users\")||\"{}\")).length + \" users\"')" class="jm-btn" style="font-size:9px;padding:5px 8px;">👤 User count</button>
+          <button onclick="consoleQuick('getAdminJobs().length + \" total jobs\"')" class="jm-btn" style="font-size:9px;padding:5px 8px;">💼 Job count</button>
+          <button onclick="consoleQuick('JSON.parse(localStorage.getItem(\"spsc_feedback\")||\"[]\").length + \" feedback entries\"')" class="jm-btn" style="font-size:9px;padding:5px 8px;">💬 Feedback count</button>
+          <button onclick="consoleQuick('JSON.stringify(JSON.parse(localStorage.getItem(\"spsc_visits\")||\"{}\"))')" class="jm-btn" style="font-size:9px;padding:5px 8px;">📊 Visits data</button>
+          <button onclick="clearAdminConsole()" class="jm-btn danger" style="font-size:9px;padding:5px 8px;">🗑️ Clear</button>
+        </div>
+        <div style="margin-top:10px;font-size:10px;color:var(--text2);line-height:1.7;background:rgba(245,158,11,0.05);border:1px solid rgba(245,158,11,0.15);border-radius:8px;padding:8px;">
+          ⚠️ <strong style="color:var(--amber)">Admin only.</strong> Full JS access to the app. Use with care.<br>
+          Tip: Use <code style="color:var(--cyan)">allJobs</code>, <code style="color:var(--cyan)">currentUser</code>, <code style="color:var(--cyan)">bookmarks</code> globals.
+        </div>
       </div>
-      <div style="text-align:center;margin-top:10px;font-size:10px;color:rgba(255,255,255,0.2);">🔒 Private · Hidden from all users</div>
+
     </div>
+  </div>
+</div>
+
+<!-- JOB FORM MODAL -->
+<div class="jf-overlay" id="jobFormOverlay">
+  <div class="jf-modal">
+    <div class="jf-title" id="jfTitle">➕ Add New Job</div>
+    <input type="hidden" id="jfEditId">
+    <div class="jf-group">
+      <label class="jf-label">Job Title *</label>
+      <input class="jf-input" id="jfJobTitle" placeholder="e.g. Assistant Engineer BPS-17">
+    </div>
+    <div class="jf-group">
+      <label class="jf-label">Department *</label>
+      <input class="jf-input" id="jfDept" placeholder="e.g. SPSC — Ad No. 05/2026">
+    </div>
+    <div class="jf-group">
+      <label class="jf-label">Sub-Department / Location</label>
+      <input class="jf-input" id="jfSub" placeholder="e.g. Public Health Engineering Sindh">
+    </div>
+    <div class="jf-row">
+      <div class="jf-group">
+        <label class="jf-label">Category *</label>
+        <select class="jf-select" id="jfCategory">
+          <option value="civil">Civil Engineering</option>
+          <option value="admin">Administration</option>
+          <option value="medical">Medical / Health</option>
+          <option value="education">Education</option>
+          <option value="it">IT / Tech</option>
+          <option value="accounts">Accounts / Finance</option>
+          <option value="police">Police / Security</option>
+        </select>
+      </div>
+      <div class="jf-group">
+        <label class="jf-label">Grade / Scale</label>
+        <input class="jf-input" id="jfGrade" placeholder="BPS-17">
+      </div>
+    </div>
+    <div class="jf-row">
+      <div class="jf-group">
+        <label class="jf-label">Vacancies</label>
+        <input class="jf-input" id="jfVacancies" placeholder="10">
+      </div>
+      <div class="jf-group">
+        <label class="jf-label">Source</label>
+        <input class="jf-input" id="jfSource" placeholder="SPSC">
+      </div>
+    </div>
+    <div class="jf-row">
+      <div class="jf-group">
+        <label class="jf-label">Deadline</label>
+        <input class="jf-input" id="jfDeadline" placeholder="20 Jun 2026 or Closed">
+      </div>
+      <div class="jf-group">
+        <label class="jf-label">Status</label>
+        <select class="jf-select" id="jfStatus">
+          <option value="open">Open</option>
+          <option value="closed">Closed</option>
+        </select>
+      </div>
+    </div>
+    <div class="jf-group">
+      <label class="jf-label">Apply URL</label>
+      <input class="jf-input" id="jfUrl" placeholder="https://spsc.gos.pk">
+    </div>
+    <div class="jf-row">
+      <div class="jf-group">
+        <label class="jf-label">Date Posted</label>
+        <input class="jf-input" id="jfDate" placeholder="30 Apr 2026">
+      </div>
+      <div class="jf-group">
+        <label class="jf-label">Mark as New?</label>
+        <select class="jf-select" id="jfIsNew">
+          <option value="true">✅ Yes (New badge)</option>
+          <option value="false">No</option>
+        </select>
+      </div>
+    </div>
+    <div class="jf-actions">
+      <button class="jf-save" onclick="saveJobForm()">💾 Save Job</button>
+      <button class="jf-cancel" onclick="closeJobForm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- FEEDBACK MODAL -->
+<div class="feedback-overlay" id="feedbackOverlay">
+  <div class="feedback-modal">
+    <button class="admin-close" onclick="closeFeedback()">✕</button>
+    <div style="text-align:center;margin-bottom:18px;">
+      <div style="font-size:36px;margin-bottom:8px;">💬</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;">Share Your Feedback</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:4px;">Help us improve SPSC Alert</div>
+    </div>
+
+    <!-- Rating Stars -->
+    <div style="font-size:11px;font-weight:700;color:var(--text2);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:8px;">⭐ Rate the App</div>
+    <div style="display:flex;gap:6px;margin-bottom:16px;" id="fbStarRow">
+      <span class="fb-star" onclick="setFbStar(1)" id="fbStar1">☆</span>
+      <span class="fb-star" onclick="setFbStar(2)" id="fbStar2">☆</span>
+      <span class="fb-star" onclick="setFbStar(3)" id="fbStar3">☆</span>
+      <span class="fb-star" onclick="setFbStar(4)" id="fbStar4">☆</span>
+      <span class="fb-star" onclick="setFbStar(5)" id="fbStar5">☆</span>
+      <span id="fbStarLabel" style="font-size:11px;color:var(--text2);align-self:center;margin-left:6px;"></span>
+    </div>
+
+    <!-- Feedback Type -->
+    <div style="font-size:11px;font-weight:700;color:var(--text2);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:8px;">📂 Feedback Type</div>
+    <div class="fb-type-grid">
+      <div class="fb-type-btn active" id="fbType-general" onclick="setFbType('general')">💬 General</div>
+      <div class="fb-type-btn" id="fbType-bug" onclick="setFbType('bug')">🐛 Bug Report</div>
+      <div class="fb-type-btn" id="fbType-feature" onclick="setFbType('feature')">✨ Feature Request</div>
+      <div class="fb-type-btn" id="fbType-donation" onclick="setFbType('donation')">💚 Donation Note</div>
+    </div>
+
+    <!-- Message -->
+    <div style="font-size:11px;font-weight:700;color:var(--text2);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:6px;">✏️ Your Message</div>
+    <textarea class="fb-textarea" id="fbMessage" placeholder="Tell us what you think... (English or Urdu both fine!)"></textarea>
+
+    <!-- Name (optional) -->
+    <div style="font-size:11px;font-weight:700;color:var(--text2);letter-spacing:0.5px;text-transform:uppercase;margin-top:10px;margin-bottom:6px;">👤 Your Name (optional)</div>
+    <input class="jf-input" id="fbName" placeholder="Anonymous" style="width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:9px;padding:10px 12px;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:13px;outline:none;">
+
+    <button class="fb-submit" onclick="submitFeedback()">📤 Submit Feedback</button>
+    <div style="text-align:center;margin-top:10px;font-size:11px;color:var(--text2);">🔒 Feedback goes directly to the admin</div>
   </div>
 </div>
 
@@ -3637,17 +3999,36 @@ function trackVisit() {
 trackVisit();
 
 // ═══════════════════════════════════════════════════════════
-//  ADMIN PANEL  — PIN is your secret, change it below
+//  ADMIN PANEL  — Restricted to rafiquetalpur92@gmail.com
 // ═══════════════════════════════════════════════════════════
-const ADMIN_PIN = '9292';  // ← Change this to your own 4-digit PIN
+const ADMIN_PIN = '9292';  // ← Your secret 4-digit PIN
+const ADMIN_EMAIL = 'rafiquetalpur92@gmail.com';
 
 function openAdminPanel() {
+  // If user is logged in, check their email
+  const sess = JSON.parse(localStorage.getItem('spsc_session') || 'null');
+  const currentEmail = (sess && sess.email) ? sess.email.toLowerCase().trim() : null;
+  if (currentEmail && currentEmail !== ADMIN_EMAIL) {
+    showToast('🚫 Admin access is restricted', 'error');
+    return;
+  }
   const ov = document.getElementById('adminOverlay');
   ov.classList.add('open');
   document.getElementById('adminPinScreen').style.display = 'block';
   document.getElementById('adminDashboard').style.display = 'none';
   document.getElementById('adminPinInput').value = '';
   document.getElementById('adminPinError').style.display = 'none';
+  // Show admin email hint on PIN screen if correct user
+  const hintEl = document.getElementById('adminEmailHint');
+  if (hintEl) {
+    if (currentEmail === ADMIN_EMAIL) {
+      hintEl.textContent = '✅ Verified: ' + ADMIN_EMAIL;
+      hintEl.style.color = 'var(--green)';
+    } else {
+      hintEl.textContent = 'Login with admin Gmail to auto-verify';
+      hintEl.style.color = 'var(--text2)';
+    }
+  }
   setTimeout(() => document.getElementById('adminPinInput').focus(), 200);
 }
 
@@ -3677,10 +4058,20 @@ function loadAdminData() {
     document.getElementById('adm-today').textContent = v.today || 0;
     document.getElementById('adm-users').textContent = Object.keys(users).length;
     document.getElementById('adm-bookmarks').textContent = bookmarks.size;
+    // Job counts
+    const jobs = JSON.parse(localStorage.getItem('spsc_jobs') || JSON.stringify(seedJobs));
+    document.getElementById('adm-totalJobs').textContent = jobs.length;
+    document.getElementById('adm-openJobs').textContent = jobs.filter(j => j.deadlineStatus === 'open').length;
     const logEl = document.getElementById('adminLog');
     logEl.innerHTML = log.length === 0
       ? '<em style="color:var(--text2)">No activity logged yet.</em>'
       : log.map(e => `<div>🕐 <strong>${e.time}</strong> — ${e.action}</div>`).join('');
+    // Feedback count inline
+    const allFb = JSON.parse(localStorage.getItem('spsc_feedback') || '[]');
+    const todayStr = new Date().toDateString();
+    const todayFb = allFb.filter(f => new Date(f.timestamp).toDateString() === todayStr).length;
+    const inlineEl = document.getElementById('adm-feedback-count-inline');
+    if (inlineEl) inlineEl.textContent = allFb.length > 0 ? `💬 ${allFb.length} feedback received (${todayFb} today)` : '';
   } catch(e) {}
 }
 
@@ -3720,7 +4111,309 @@ document.getElementById('adminOverlay').addEventListener('click', function(e) {
 });
 
 // ═══════════════════════════════════════════════════════════
-//  EASYPAISA SUPPORT FUNCTIONS
+//  ADMIN TAB SWITCHER
+// ═══════════════════════════════════════════════════════════
+function switchAdminTab(tab) {
+  ['stats','jobs','feedback','import','console'].forEach(t => {
+    const btn = document.getElementById('admTab-' + t);
+    const panel = document.getElementById('admPanel-' + t);
+    if (btn) btn.classList.toggle('active', t === tab);
+    if (panel) panel.style.display = t === tab ? 'block' : 'none';
+  });
+  if (tab === 'jobs') renderAdminJobList();
+  if (tab === 'feedback') renderAdminFeedback('all');
+  if (tab === 'console') {
+    setTimeout(() => document.getElementById('adminConsoleInput')?.focus(), 100);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+//  ADMIN JOB LIST
+// ═══════════════════════════════════════════════════════════
+function getAdminJobs() {
+  return JSON.parse(localStorage.getItem('spsc_jobs') || JSON.stringify(seedJobs));
+}
+function saveAdminJobs(jobs) {
+  localStorage.setItem('spsc_jobs', JSON.stringify(jobs));
+  allJobs = jobs;
+  renderJobs();
+  updateStats();
+}
+
+function renderAdminJobList() {
+  const jobs = getAdminJobs();
+  const q = (document.getElementById('jmSearch')?.value || '').toLowerCase();
+  const filtered = q ? jobs.filter(j =>
+    (j.title||'').toLowerCase().includes(q) ||
+    (j.dept||'').toLowerCase().includes(q) ||
+    (j.category||'').toLowerCase().includes(q)
+  ) : jobs;
+
+  document.getElementById('jmCount').textContent =
+    `Showing ${filtered.length} of ${jobs.length} jobs`;
+
+  const list = document.getElementById('jmList');
+  if (filtered.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text2);font-size:12px;">No jobs found.</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(j => `
+    <div class="jm-item">
+      <div class="jm-item-info">
+        <div class="jm-item-title">${j.title}</div>
+        <div class="jm-item-sub">${j.dept} · ${j.category}</div>
+        <span class="jm-status-badge ${j.deadlineStatus === 'open' ? 'jm-open' : 'jm-closed'}">
+          ${j.deadlineStatus === 'open' ? '✅ Open' : '⛔ Closed'}
+        </span>
+      </div>
+      <div class="jm-item-actions">
+        <button class="jm-icon-btn jm-edit-btn" onclick="openJobForm(${j.id})" title="Edit">✏️</button>
+        <button class="jm-icon-btn jm-del-btn" onclick="deleteAdminJob(${j.id})" title="Delete">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function deleteAdminJob(id) {
+  if (!confirm('Delete this job? This cannot be undone.')) return;
+  const jobs = getAdminJobs().filter(j => j.id !== id);
+  saveAdminJobs(jobs);
+  renderAdminJobList();
+  loadAdminData();
+  showToast('🗑️ Job deleted', 'success');
+}
+
+function adminResetJobs() {
+  if (!confirm('Reset ALL jobs back to default seed data? All your custom jobs will be lost.')) return;
+  localStorage.removeItem('spsc_jobs');
+  allJobs = [...seedJobs];
+  renderJobs();
+  updateStats();
+  renderAdminJobList();
+  loadAdminData();
+  showToast('🔄 Jobs reset to default', 'success');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  JOB FORM — ADD / EDIT
+// ═══════════════════════════════════════════════════════════
+function openJobForm(id) {
+  const overlay = document.getElementById('jobFormOverlay');
+  overlay.classList.add('open');
+
+  if (id !== undefined) {
+    // Edit mode
+    const job = getAdminJobs().find(j => j.id === id);
+    if (!job) return;
+    document.getElementById('jfTitle').textContent = '✏️ Edit Job';
+    document.getElementById('jfEditId').value = id;
+    document.getElementById('jfJobTitle').value = job.title || '';
+    document.getElementById('jfDept').value = job.dept || '';
+    document.getElementById('jfSub').value = job.sub || '';
+    document.getElementById('jfCategory').value = job.category || 'civil';
+    document.getElementById('jfGrade').value = job.grade || '';
+    document.getElementById('jfVacancies').value = job.vacancies || '';
+    document.getElementById('jfSource').value = job.source || '';
+    document.getElementById('jfDeadline').value = job.deadline || '';
+    document.getElementById('jfStatus').value = job.deadlineStatus || 'open';
+    document.getElementById('jfUrl').value = job.url || '';
+    document.getElementById('jfDate').value = job.date || '';
+    document.getElementById('jfIsNew').value = job.isNew ? 'true' : 'false';
+  } else {
+    // Add mode
+    document.getElementById('jfTitle').textContent = '➕ Add New Job';
+    document.getElementById('jfEditId').value = '';
+    ['jfJobTitle','jfDept','jfSub','jfGrade','jfVacancies','jfSource','jfDeadline','jfUrl'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('jfCategory').value = 'civil';
+    document.getElementById('jfStatus').value = 'open';
+    document.getElementById('jfIsNew').value = 'true';
+    document.getElementById('jfDate').value = new Date().toLocaleDateString('en-PK',{day:'numeric',month:'short',year:'numeric'});
+  }
+}
+
+function closeJobForm() {
+  document.getElementById('jobFormOverlay').classList.remove('open');
+}
+
+function saveJobForm() {
+  const title = document.getElementById('jfJobTitle').value.trim();
+  const dept  = document.getElementById('jfDept').value.trim();
+  if (!title || !dept) { showToast('Title and Department are required', 'error'); return; }
+
+  const jobs = getAdminJobs();
+  const editId = document.getElementById('jfEditId').value;
+  const isEdit = editId !== '';
+
+  const jobData = {
+    id: isEdit ? parseInt(editId) : (Math.max(0, ...jobs.map(j => j.id)) + 1),
+    title,
+    dept,
+    sub:            document.getElementById('jfSub').value.trim(),
+    category:       document.getElementById('jfCategory').value,
+    grade:          document.getElementById('jfGrade').value.trim() || '—',
+    vacancies:      document.getElementById('jfVacancies').value.trim() || '—',
+    source:         document.getElementById('jfSource').value.trim() || 'Admin',
+    deadline:       document.getElementById('jfDeadline').value.trim() || 'Open',
+    deadlineStatus: document.getElementById('jfStatus').value,
+    url:            document.getElementById('jfUrl').value.trim() || '#',
+    date:           document.getElementById('jfDate').value.trim(),
+    isNew:          document.getElementById('jfIsNew').value === 'true',
+  };
+
+  let updatedJobs;
+  if (isEdit) {
+    updatedJobs = jobs.map(j => j.id === parseInt(editId) ? jobData : j);
+    showToast('✅ Job updated!', 'success');
+  } else {
+    updatedJobs = [jobData, ...jobs];
+    showToast('✅ Job added!', 'success');
+  }
+
+  saveAdminJobs(updatedJobs);
+  closeJobForm();
+  renderAdminJobList();
+  loadAdminData();
+}
+
+// Close job form on outside click
+document.getElementById('jobFormOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeJobForm();
+});
+
+// ═══════════════════════════════════════════════════════════
+//  JSON IMPORT / EXPORT  — with duplicate detection
+// ═══════════════════════════════════════════════════════════
+
+// Normalise a string for fingerprinting
+function _norm(s) { return (s||'').toLowerCase().replace(/\s+/g,' ').trim(); }
+
+// Build a fingerprint key for a job — title + dept
+function jobFingerprint(j) { return _norm(j.title) + '||' + _norm(j.dept); }
+
+function _processImport(parsed) {
+  const resultEl = document.getElementById('jiResult');
+  if (!Array.isArray(parsed) || parsed.length === 0) {
+    showToast('❌ JSON must be a non-empty array', 'error');
+    resultEl.style.display = 'none';
+    return;
+  }
+
+  const existing  = getAdminJobs();
+  const existingFP = new Set(existing.map(jobFingerprint));
+  let maxId = Math.max(0, ...existing.map(j => j.id));
+  const today = new Date().toLocaleDateString('en-PK',{day:'numeric',month:'short',year:'numeric'});
+
+  const newJobs = [];
+  const dupes   = [];
+
+  parsed.forEach(j => {
+    const fp = jobFingerprint(j);
+    if (existingFP.has(fp)) {
+      dupes.push(j.title || 'Untitled');
+    } else {
+      existingFP.add(fp); // prevent dupes inside the same import file too
+      maxId++;
+      newJobs.push({
+        id:             maxId,
+        title:          j.title || 'Untitled Job',
+        dept:           j.dept  || 'Unknown Department',
+        sub:            j.sub   || '',
+        category:       j.category || 'admin',
+        grade:          j.grade    || '—',
+        vacancies:      j.vacancies || '—',
+        source:         j.source    || 'Admin Import',
+        deadline:       j.deadline  || 'Open',
+        deadlineStatus: j.deadlineStatus || ((j.deadline||'').toLowerCase() !== 'closed' ? 'open' : 'closed'),
+        url:            j.url  || '#',
+        date:           j.date || today,
+        isNew:          j.isNew !== undefined ? j.isNew : true,
+      });
+    }
+  });
+
+  const merged = [...newJobs, ...existing];
+  if (newJobs.length > 0) saveAdminJobs(merged);
+  loadAdminData();
+  adminConsoleLog(`📥 Import: ${newJobs.length} added, ${dupes.length} skipped (duplicates)`);
+
+  let msg = '';
+  if (newJobs.length > 0)  msg += `✅ ${newJobs.length} job(s) imported. `;
+  if (dupes.length > 0)    msg += `⚠️ ${dupes.length} duplicate(s) skipped.`;
+  if (newJobs.length === 0 && dupes.length > 0) msg = `⚠️ All ${dupes.length} jobs already exist — nothing imported.`;
+
+  resultEl.textContent = msg + (newJobs.length > 0 ? ` Total: ${merged.length} jobs.` : '');
+  resultEl.style.color = newJobs.length > 0 ? 'var(--green)' : 'var(--amber)';
+  resultEl.style.display = 'block';
+  if (dupes.length > 0 && dupes.length <= 5) {
+    const dupEl = document.getElementById('jiDupeList');
+    if (dupEl) { dupEl.textContent = 'Skipped: ' + dupes.join(', '); dupEl.style.display = 'block'; }
+  }
+  showToast(newJobs.length > 0 ? `✅ ${newJobs.length} imported, ${dupes.length} dupes skipped` : `⚠️ All duplicates — nothing added`, newJobs.length > 0 ? 'success' : 'error');
+}
+
+function importJobsFromJSON() {
+  const raw = document.getElementById('jiJsonInput').value.trim();
+  if (!raw) { showToast('Paste JSON first', 'error'); return; }
+  let parsed;
+  try { parsed = JSON.parse(raw); } catch(e) { showToast('❌ Invalid JSON — check format', 'error'); return; }
+  document.getElementById('jiJsonInput').value = '';
+  _processImport(parsed);
+}
+
+// File upload import
+function importFromFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (!file.name.endsWith('.json')) { showToast('❌ Please upload a .json file', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      _processImport(parsed);
+      adminConsoleLog(`📂 File imported: "${file.name}" (${file.size} bytes)`);
+    } catch(err) {
+      showToast('❌ Invalid JSON file', 'error');
+      adminConsoleLog(`❌ File import failed: ${err.message}`);
+    }
+    input.value = ''; // reset so same file can be re-uploaded
+  };
+  reader.readAsText(file);
+}
+
+function exportJobsAsJSON() {
+  const jobs = getAdminJobs();
+  const blob = new Blob([JSON.stringify(jobs, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spsc-jobs-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  showToast(`📤 ${jobs.length} jobs exported as JSON!`, 'success');
+}
+
+function copyImportTemplate() {
+  const template = JSON.stringify([{
+    title: "Assistant Engineer (Civil) BPS-17",
+    dept: "SPSC — Ad No. 05/2026",
+    sub: "Public Health Engineering Sindh",
+    category: "civil",
+    grade: "BPS-17",
+    vacancies: "12",
+    deadline: "20 Jun 2026",
+    url: "https://spsc.gos.pk",
+    source: "SPSC",
+    isNew: true
+  }], null, 2);
+  navigator.clipboard.writeText(template).then(() => {
+    showToast('📋 Template copied! Paste and edit in the box above.', 'success');
+  }).catch(() => {
+    document.getElementById('jiJsonInput').value = template;
+    showToast('Template pasted into box below', 'success');
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
 // ═══════════════════════════════════════════════════════════
 function copyEasypaisa() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3733,7 +4426,7 @@ function copyEasypaisa() {
 }
 
 function openEasypaisa() {
-  showToast('💚 Open Easypaisa app → Send Money → 03337580826 (Rafique Talpur)', 'success');
+  showToast('💚 Open Easypaisa app → Send Money → 03337580826 (MEER SAJJAD HUSSAIN TALPUR)', 'success');
 }
 
 function setSupportAmount(amt, btn) {
@@ -3741,6 +4434,299 @@ function setSupportAmount(amt, btn) {
   if (btn) btn.classList.add('active-amt');
   showToast('💚 Send Rs.' + amt + ' to 0333-7580826 via Easypaisa or JazzCash · جزاک اللہ', 'success');
 }
+
+// ═══════════════════════════════════════════════════════════
+//  FEEDBACK SYSTEM
+// ═══════════════════════════════════════════════════════════
+let fbRating = 0;
+let fbType = 'general';
+
+function openFeedback() {
+  // Block guests — must be logged in
+  if (!currentUser) {
+    showToast('🔒 Please sign in to send feedback', 'error');
+    // Optionally bounce them to auth
+    return;
+  }
+  fbRating = 0;
+  fbType = 'general';
+  document.getElementById('fbMessage').value = '';
+  document.getElementById('fbName').value = currentUser.name || '';
+  setFbStar(0);
+  setFbType('general');
+  document.getElementById('feedbackOverlay').classList.add('open');
+}
+
+function closeFeedback() {
+  document.getElementById('feedbackOverlay').classList.remove('open');
+}
+
+function setFbStar(n) {
+  fbRating = n;
+  const labels = ['','😞 Poor','😐 Fair','🙂 Good','😊 Great','🤩 Excellent!'];
+  for (let i = 1; i <= 5; i++) {
+    const el = document.getElementById('fbStar' + i);
+    el.textContent = i <= n ? '⭐' : '☆';
+    el.classList.toggle('active', i <= n);
+  }
+  document.getElementById('fbStarLabel').textContent = n > 0 ? labels[n] : '';
+}
+
+function setFbType(type) {
+  fbType = type;
+  ['general','bug','feature','donation'].forEach(t => {
+    document.getElementById('fbType-' + t).classList.toggle('active', t === type);
+  });
+}
+
+function submitFeedback() {
+  const msg = document.getElementById('fbMessage').value.trim();
+  const name = document.getElementById('fbName').value.trim() || 'Anonymous';
+  if (!msg) { showToast('Please write your feedback first', 'error'); return; }
+
+  const fb = {
+    id: Date.now(),
+    name,
+    email: currentUser ? currentUser.email : 'guest',
+    rating: fbRating,
+    type: fbType,
+    message: msg,
+    timestamp: new Date().toISOString(),
+    date: new Date().toLocaleString('en-PK')
+  };
+
+  const all = JSON.parse(localStorage.getItem('spsc_feedback') || '[]');
+  all.unshift(fb);
+  if (all.length > 200) all.length = 200;
+  localStorage.setItem('spsc_feedback', JSON.stringify(all));
+
+  // Log the action
+  try {
+    const log = JSON.parse(localStorage.getItem('spsc_visit_log') || '[]');
+    log.unshift({ time: new Date().toLocaleString('en-PK'), action: `💬 Feedback from ${name} (${fbType}, ${fbRating}★)` });
+    if (log.length > 60) log.length = 60;
+    localStorage.setItem('spsc_visit_log', JSON.stringify(log));
+  } catch(e) {}
+
+  closeFeedback();
+  showToast('🙏 Thank you for your feedback! جزاک اللہ', 'success');
+}
+
+// Close feedback overlay when clicking outside
+document.getElementById('feedbackOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeFeedback();
+});
+
+// ── ADMIN FEEDBACK PANEL ──
+let fbFilterCurrent = 'all';
+
+function renderAdminFeedback(filter) {
+  fbFilterCurrent = filter;
+  const all = JSON.parse(localStorage.getItem('spsc_feedback') || '[]');
+  const todayStr = new Date().toDateString();
+
+  // Update summary
+  const ratings = all.filter(f => f.rating > 0).map(f => f.rating);
+  const avg = ratings.length > 0 ? (ratings.reduce((a,b) => a+b, 0) / ratings.length).toFixed(1) : '—';
+  const todayCount = all.filter(f => new Date(f.timestamp).toDateString() === todayStr).length;
+
+  const totalEl = document.getElementById('adm-fb-total');
+  const avgEl = document.getElementById('adm-fb-avg');
+  const newEl = document.getElementById('adm-fb-new');
+  if (totalEl) totalEl.textContent = all.length;
+  if (avgEl) avgEl.textContent = avg !== '—' ? avg + '★' : '—';
+  if (newEl) newEl.textContent = todayCount;
+
+  // Filter
+  const filtered = filter === 'all' ? all : all.filter(f => f.type === filter);
+
+  const list = document.getElementById('admFbList');
+  if (!list) return;
+  if (filtered.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:30px;color:var(--text2);font-size:12px;">No feedback yet for this filter.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(fb => {
+    const stars = fb.rating > 0 ? '⭐'.repeat(fb.rating) + '☆'.repeat(5 - fb.rating) : 'No rating';
+    const typeLabels = { general: '💬 General', bug: '🐛 Bug', feature: '✨ Feature', donation: '💚 Donation' };
+    return `
+      <div class="adm-fb-card">
+        <div class="adm-fb-meta">
+          <span class="adm-fb-type ${fb.type}">${typeLabels[fb.type] || fb.type}</span>
+          <span class="adm-fb-time">${fb.date}</span>
+        </div>
+        <div class="adm-fb-user">👤 ${fb.name} ${fb.email !== 'guest' ? '· ' + fb.email : ''}</div>
+        <div class="adm-fb-stars">${stars}</div>
+        <div class="adm-fb-text" style="margin-top:5px;">${fb.message}</div>
+        <button onclick="deleteFeedback(${fb.id})" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:7px;padding:4px 10px;color:var(--red);font-size:10px;cursor:pointer;margin-top:6px;font-family:'Space Grotesk',sans-serif;">🗑️ Delete</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function filterAdminFeedback(filter) {
+  ['all','bug','feature','general'].forEach(f => {
+    const el = document.getElementById('fbFilter-' + f);
+    if (el) el.classList.toggle('active', f === filter);
+  });
+  renderAdminFeedback(filter);
+}
+
+function deleteFeedback(id) {
+  const all = JSON.parse(localStorage.getItem('spsc_feedback') || '[]');
+  const updated = all.filter(f => f.id !== id);
+  localStorage.setItem('spsc_feedback', JSON.stringify(updated));
+  renderAdminFeedback(fbFilterCurrent);
+  showToast('🗑️ Feedback deleted', 'success');
+}
+
+function clearAllFeedback() {
+  if (!confirm('Delete ALL feedback? This cannot be undone.')) return;
+  localStorage.removeItem('spsc_feedback');
+  renderAdminFeedback('all');
+  showToast('🗑️ All feedback cleared', 'success');
+}
+
+function exportFeedback() {
+  const all = JSON.parse(localStorage.getItem('spsc_feedback') || '[]');
+  if (all.length === 0) { showToast('No feedback to export', 'error'); return; }
+  let txt = 'SPSC Alert — Feedback Export\n';
+  txt += 'Date: ' + new Date().toLocaleString('en-PK') + '\n';
+  txt += 'Total: ' + all.length + ' entries\n\n';
+  all.forEach((fb, i) => {
+    txt += `[${i+1}] ${fb.date}\n`;
+    txt += `User: ${fb.name} (${fb.email})\n`;
+    txt += `Type: ${fb.type} | Rating: ${fb.rating > 0 ? fb.rating + '/5' : 'No rating'}\n`;
+    txt += `Message: ${fb.message}\n`;
+    txt += '──────────────────\n';
+  });
+  const blob = new Blob([txt], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'spsc-feedback-' + new Date().toISOString().slice(0,10) + '.txt';
+  a.click();
+  showToast('📤 Feedback exported!', 'success');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  ADMIN CONSOLE ENGINE
+// ═══════════════════════════════════════════════════════════
+const _consoleHistory = [];
+let _consoleHistIdx = -1;
+
+// Called from anywhere in the app to push a log line into the console panel
+function adminConsoleLog(msg, type) {
+  type = type || 'inf';
+  const out = document.getElementById('adminConsoleOutput');
+  if (!out) return;
+  const ts = new Date().toLocaleTimeString('en-PK', {hour12:false});
+  const line = document.createElement('div');
+  line.className = 'console-line-' + type;
+  line.textContent = '[' + ts + '] ' + msg;
+  out.appendChild(line);
+  out.scrollTop = out.scrollHeight;
+}
+
+function runAdminConsole() {
+  const input = document.getElementById('adminConsoleInput');
+  const out   = document.getElementById('adminConsoleOutput');
+  if (!input || !out) return;
+  const cmd = input.value.trim();
+  if (!cmd) return;
+
+  // History
+  _consoleHistory.unshift(cmd);
+  if (_consoleHistory.length > 50) _consoleHistory.pop();
+  _consoleHistIdx = -1;
+
+  // Echo the command in dim green
+  const cmdLine = document.createElement('div');
+  cmdLine.style.cssText = 'color:rgba(163,230,53,0.55);word-break:break-all;';
+  cmdLine.textContent = '❯ ' + cmd;
+  out.appendChild(cmdLine);
+
+  // Execute safely
+  try {
+    // Allow top-level await by wrapping in async IIFE if needed
+    let result;
+    if (/\bawait\b/.test(cmd)) {
+      // Async path — result will be a Promise; we handle it specially
+      result = (async () => { return eval(cmd); })();
+      result.then(val => {
+        const line = document.createElement('div');
+        line.className = 'console-line-out';
+        line.style.whiteSpace = 'pre-wrap';
+        line.textContent = '← (async) ' + _consoleFormat(val);
+        out.appendChild(line);
+        out.scrollTop = out.scrollHeight;
+      }).catch(err => {
+        const line = document.createElement('div');
+        line.className = 'console-line-err';
+        line.textContent = '✖ (async) ' + err.message;
+        out.appendChild(line);
+        out.scrollTop = out.scrollHeight;
+      });
+      const pendLine = document.createElement('div');
+      pendLine.className = 'console-line-inf';
+      pendLine.textContent = '⟳ Promise pending...';
+      out.appendChild(pendLine);
+    } else {
+      result = eval(cmd);  // direct eval gives access to all app globals
+      const resLine = document.createElement('div');
+      resLine.className = 'console-line-out';
+      resLine.style.whiteSpace = 'pre-wrap';
+      resLine.textContent = '← ' + _consoleFormat(result);
+      out.appendChild(resLine);
+    }
+  } catch (err) {
+    const errLine = document.createElement('div');
+    errLine.className = 'console-line-err';
+    errLine.textContent = '✖ ' + err.message;
+    out.appendChild(errLine);
+  }
+
+  out.scrollTop = out.scrollHeight;
+  input.value = '';
+}
+
+function _consoleFormat(val) {
+  if (val === undefined) return 'undefined';
+  if (val === null)      return 'null';
+  if (typeof val === 'object') {
+    try { return JSON.stringify(val, null, 2); } catch(e) { return String(val); }
+  }
+  return String(val);
+}
+
+function consoleQuick(cmd) {
+  const input = document.getElementById('adminConsoleInput');
+  if (input) { input.value = cmd; runAdminConsole(); }
+}
+
+function consoleHistNav(dir) {
+  const input = document.getElementById('adminConsoleInput');
+  if (!input || !_consoleHistory.length) return;
+  _consoleHistIdx = Math.max(-1, Math.min(_consoleHistory.length - 1, _consoleHistIdx + dir));
+  input.value = _consoleHistIdx >= 0 ? _consoleHistory[_consoleHistIdx] : '';
+  // Move cursor to end
+  setTimeout(() => { input.selectionStart = input.selectionEnd = input.value.length; }, 0);
+}
+
+function clearAdminConsole() {
+  const out = document.getElementById('adminConsoleOutput');
+  if (out) out.innerHTML = '<div style="color:rgba(163,230,53,0.35);">Console cleared · ' + new Date().toLocaleTimeString() + '</div>';
+}
+
+// Auto-log key app events to the console for monitoring
+(function patchAppEvents() {
+  // Patch saveAdminJobs to log
+  const _origSaveJobs = saveAdminJobs;
+  window.saveAdminJobs = function(jobs) {
+    _origSaveJobs(jobs);
+    adminConsoleLog('💾 Jobs saved: ' + jobs.length + ' total', 'inf');
+  };
+})();
 </script>
 </body>
 </html>
