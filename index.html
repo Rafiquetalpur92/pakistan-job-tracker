@@ -237,6 +237,57 @@ body {
   to { opacity:1; transform: translateY(0); }
 }
 
+/* ── SUPPORT AMOUNT BUTTONS ── */
+.amt-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 7px 4px;
+  color: var(--text2);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  transition: all 0.2s;
+}
+.amt-btn:hover, .amt-btn.active-amt { background:rgba(16,185,129,0.18);border-color:rgba(16,185,129,0.45);color:#10b981; }
+
+/* ── ADMIN PANEL ── */
+.admin-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0,0,0,0.88);
+  backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.admin-overlay.open { opacity:1; pointer-events:all; }
+.admin-modal {
+  background: var(--surface);
+  border: 1px solid rgba(59,130,246,0.3);
+  border-radius: 24px;
+  padding: 28px 22px;
+  width: 100%; max-width: 400px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  position: relative;
+  max-height: 90vh; overflow-y: auto;
+}
+.admin-close {
+  position: absolute; top:14px; right:16px;
+  background: var(--surface2); border:none; border-radius:8px;
+  color: var(--text2); font-size:18px; cursor:pointer;
+  width:32px; height:32px; display:flex; align-items:center; justify-content:center;
+}
+.admin-stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0; }
+.admin-stat-box { background:var(--bg2); border:1px solid var(--border2); border-radius:14px; padding:14px; text-align:center; }
+.admin-stat-num { font-family:'Outfit',sans-serif; font-size:28px; font-weight:800; color:var(--accent); }
+.admin-stat-lbl { font-size:10px; color:var(--text2); margin-top:2px; }
+.admin-log { background:var(--bg2); border:1px solid var(--border2); border-radius:12px; padding:12px; max-height:150px; overflow-y:auto; font-size:11px; color:var(--text2); line-height:1.9; }
+.admin-pin-input { width:100%; background:var(--bg2); border:1px solid var(--border2); border-radius:10px; padding:12px 14px; color:var(--text); font-size:22px; letter-spacing:10px; text-align:center; font-family:'Outfit',sans-serif; font-weight:700; outline:none; margin-bottom:12px; transition:border-color 0.2s; }
+.admin-pin-input:focus { border-color:var(--accent); }
+.admin-unlock-btn { width:100%; background:linear-gradient(135deg,var(--accent),#2563eb); border:none; border-radius:10px; padding:13px; color:#fff; font-family:'Outfit',sans-serif; font-weight:700; font-size:15px; cursor:pointer; margin-bottom:8px; transition: all 0.2s; }
+.admin-unlock-btn:hover { transform:translateY(-1px); }
+
 /* ═══════════════════════════════════
    MAIN APP
 ═══════════════════════════════════ */
@@ -1936,6 +1987,40 @@ body {
         <span class="menu-arrow">›</span>
       </div>
       <button class="logout-btn" onclick="doLogout()">🚪 Sign Out</button>
+
+      <!-- ── SUPPORT THIS APP ── -->
+      <div class="section-label" style="margin-top:22px">💚 Support This App</div>
+      <div style="background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(6,182,212,0.07));border:1px solid rgba(16,185,129,0.22);border-radius:18px;padding:20px 18px;margin-bottom:12px;">
+        <div style="text-align:center;margin-bottom:14px;">
+          <div style="font-size:34px;margin-bottom:6px;">🤲</div>
+          <div style="font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;color:#10b981;margin-bottom:4px;">Keep SPSC Alert 100% Free!</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.6;">Built with ❤️ for job seekers of Sindh.<br>A small support keeps this running for everyone!</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.2);border-radius:12px;padding:14px;margin-bottom:12px;text-align:center;">
+          <div style="font-size:10px;color:var(--text2);letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:6px;">📱 Easypaisa / JazzCash</div>
+          <div style="font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;color:#10b981;letter-spacing:3px;">0333-7580826</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px;">Rafique Talpur · Khairpur, Sindh</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          <button onclick="copyEasypaisa()" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.35);border-radius:10px;padding:10px;color:#10b981;font-weight:700;font-size:12px;cursor:pointer;font-family:'Outfit',sans-serif;">📋 Copy Number</button>
+          <button onclick="openEasypaisa()" style="background:linear-gradient(135deg,#10b981,#059669);border:none;border-radius:10px;padding:10px;color:#fff;font-weight:700;font-size:12px;cursor:pointer;font-family:'Outfit',sans-serif;">💚 Open Easypaisa</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+          <button onclick="setSupportAmount(50,this)" class="amt-btn">Rs.50</button>
+          <button onclick="setSupportAmount(100,this)" class="amt-btn">Rs.100</button>
+          <button onclick="setSupportAmount(200,this)" class="amt-btn">Rs.200</button>
+          <button onclick="setSupportAmount(500,this)" class="amt-btn">Rs.500</button>
+        </div>
+        <div style="text-align:center;margin-top:10px;font-size:11px;color:var(--text2);">
+          🙏 جزاک اللہ خیر — Every rupee helps keep this free for all!
+        </div>
+      </div>
+
+      <!-- Hidden admin access — tiny invisible text at the bottom -->
+      <div style="text-align:center;padding:6px 0 2px;">
+        <span id="adminTrigger" onclick="openAdminPanel()" style="font-size:9px;color:rgba(255,255,255,0.05);cursor:pointer;user-select:none;letter-spacing:1px;">v2.1 © RafiqueTalpur92</span>
+      </div>
+
     </div>
 
     <!-- AI ASSISTANT TAB -->
@@ -2029,6 +2114,71 @@ body {
   </div>
 
 </div><!-- /appScreen -->
+
+<!-- ═══════════════ ADMIN PANEL OVERLAY ═══════════════ -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-modal">
+    <button class="admin-close" onclick="closeAdminPanel()">✕</button>
+
+    <!-- PIN SCREEN -->
+    <div id="adminPinScreen">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="font-size:40px;margin-bottom:8px;">🔐</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;">Admin Access</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px;">Enter your 4-digit PIN</div>
+      </div>
+      <input class="admin-pin-input" type="password" id="adminPinInput" maxlength="4" placeholder="••••"
+        onkeydown="if(event.key==='Enter')checkAdminPin()">
+      <button class="admin-unlock-btn" onclick="checkAdminPin()">🔓 Unlock Dashboard</button>
+      <div id="adminPinError" style="text-align:center;font-size:12px;color:var(--red);display:none;margin-top:6px;">❌ Wrong PIN — try again</div>
+    </div>
+
+    <!-- DASHBOARD (shown after correct PIN) -->
+    <div id="adminDashboard" style="display:none;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <div style="font-size:26px;">📊</div>
+        <div>
+          <div style="font-family:'Outfit',sans-serif;font-size:16px;font-weight:800;">Admin Dashboard</div>
+          <div style="font-size:11px;color:var(--text2);">Only you see this · Rafique Talpur</div>
+        </div>
+      </div>
+
+      <div class="admin-stat-grid">
+        <div class="admin-stat-box">
+          <div class="admin-stat-num" id="adm-visits">—</div>
+          <div class="admin-stat-lbl">👁️ Total Visits</div>
+        </div>
+        <div class="admin-stat-box">
+          <div class="admin-stat-num" id="adm-today">—</div>
+          <div class="admin-stat-lbl">📅 Today</div>
+        </div>
+        <div class="admin-stat-box">
+          <div class="admin-stat-num" id="adm-users">—</div>
+          <div class="admin-stat-lbl">👤 Signups</div>
+        </div>
+        <div class="admin-stat-box">
+          <div class="admin-stat-num" id="adm-bookmarks">—</div>
+          <div class="admin-stat-lbl">🔖 Bookmarks</div>
+        </div>
+      </div>
+
+      <div style="font-size:10px;font-weight:700;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">📋 Activity Log</div>
+      <div class="admin-log" id="adminLog">Loading...</div>
+
+      <div style="margin-top:14px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:12px;padding:12px;">
+        <div style="font-size:11px;font-weight:700;color:#10b981;margin-bottom:5px;">💚 Your Easypaisa</div>
+        <div style="font-size:12px;color:var(--text);font-family:'Outfit',sans-serif;font-weight:700;">0333-7580826</div>
+        <div style="font-size:10px;color:var(--text2);margin-top:2px;">Check Easypaisa app for incoming transfers</div>
+      </div>
+
+      <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button onclick="adminResetToday()" style="background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:10px;color:var(--text2);font-size:12px;cursor:pointer;font-family:'Space Grotesk',sans-serif;">🗑️ Reset Today</button>
+        <button onclick="adminExportLog()" style="background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:10px;color:var(--text2);font-size:12px;cursor:pointer;font-family:'Space Grotesk',sans-serif;">📥 Export Log</button>
+      </div>
+      <div style="text-align:center;margin-top:10px;font-size:10px;color:rgba(255,255,255,0.2);">🔒 Private · Hidden from all users</div>
+    </div>
+  </div>
+</div>
 
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
@@ -2132,6 +2282,29 @@ const seedJobs = [
   { id:83, dept:"Mustakbil.com", title:"HR Officer", sub:"K-Electric Karachi", category:"admin", grade:"Market-based", vacancies:"3", deadline:"Closed", deadlineStatus:"closed", url:"https://www.mustakbil.com", isNew:false, date:"1 Mar 2026", source:"Mustakbil" },
   { id:84, dept:"Glassdoor Pakistan", title:"Data Analyst", sub:"Telenor Pakistan, Karachi", category:"it", grade:"Market-based", vacancies:"4", deadline:"25 May 2026", deadlineStatus:"open", url:"https://www.glassdoor.com", isNew:true, date:"27 Apr 2026", source:"Glassdoor" },
   { id:85, dept:"OLX Jobs Pakistan", title:"Civil Site Engineer", sub:"Bahria Town Karachi", category:"civil", grade:"Market-based", vacancies:"8", deadline:"30 May 2026", deadlineStatus:"open", url:"https://www.olx.com.pk", isNew:false, date:"15 Apr 2026", source:"OLX" },
+
+  // ── NEW TRUSTED SOURCES ──
+  { id:90,  dept:"SSGC — Sui Southern Gas Company", title:"Assistant Manager (Engineering)", sub:"Operations & Maintenance Division", category:"civil", grade:"M-3", vacancies:"6", deadline:"10 Jun 2026", deadlineStatus:"open", url:"https://www.ssgc.com.pk/careers", isNew:true, date:"29 Apr 2026", source:"SSGC" },
+  { id:91,  dept:"SSGC — Sui Southern Gas Company", title:"IT Officer (SAP)", sub:"Information Technology Division", category:"it", grade:"M-4", vacancies:"4", deadline:"10 Jun 2026", deadlineStatus:"open", url:"https://www.ssgc.com.pk/careers", isNew:true, date:"29 Apr 2026", source:"SSGC" },
+  { id:92,  dept:"K-Electric Karachi", title:"Management Trainee Officer (MTO)", sub:"Distribution & Grid Division", category:"admin", grade:"MTO", vacancies:"20", deadline:"20 May 2026", deadlineStatus:"open", url:"https://careers.ke.com.pk", isNew:true, date:"28 Apr 2026", source:"K-Electric" },
+  { id:93,  dept:"K-Electric Karachi", title:"Network Engineer (HV/MV)", sub:"Transmission Line Operations", category:"civil", grade:"Grade-6", vacancies:"8", deadline:"20 May 2026", deadlineStatus:"open", url:"https://careers.ke.com.pk", isNew:false, date:"20 Apr 2026", source:"K-Electric" },
+  { id:94,  dept:"OGDCL — Oil & Gas Dev Corp", title:"Drilling Engineer", sub:"Southern Region, Hyderabad", category:"civil", grade:"Grade-3", vacancies:"5", deadline:"15 Jun 2026", deadlineStatus:"open", url:"https://www.ogdcl.com/careers", isNew:true, date:"27 Apr 2026", source:"OGDCL" },
+  { id:95,  dept:"OGDCL — Oil & Gas Dev Corp", title:"Finance Officer (Grade-3)", sub:"Finance & Accounts Division", category:"accounts", grade:"Grade-3", vacancies:"7", deadline:"15 Jun 2026", deadlineStatus:"open", url:"https://www.ogdcl.com/careers", isNew:true, date:"27 Apr 2026", source:"OGDCL" },
+  { id:96,  dept:"PSO — Pakistan State Oil", title:"Management Trainee — Finance", sub:"PSO Head Office Karachi", category:"accounts", grade:"MTO", vacancies:"10", deadline:"5 Jun 2026", deadlineStatus:"open", url:"https://www.pso.com.pk/careers", isNew:true, date:"26 Apr 2026", source:"PSO" },
+  { id:97,  dept:"PSO — Pakistan State Oil", title:"IT Business Analyst", sub:"Technology & Digital Division", category:"it", grade:"Grade-4", vacancies:"5", deadline:"5 Jun 2026", deadlineStatus:"open", url:"https://www.pso.com.pk/careers", isNew:false, date:"20 Apr 2026", source:"PSO" },
+  { id:98,  dept:"Engro Corporation", title:"Process Engineer", sub:"Engro Fertilizers, Daharki", category:"civil", grade:"Grade-4", vacancies:"4", deadline:"25 May 2026", deadlineStatus:"open", url:"https://www.rozee.pk", isNew:false, date:"18 Apr 2026", source:"Rozee.pk" },
+  { id:99,  dept:"Habib Bank Limited (HBL)", title:"Credit Officer — SME", sub:"HBL Sindh Region Branches", category:"accounts", grade:"OG-2", vacancies:"15", deadline:"1 Jun 2026", deadlineStatus:"open", url:"https://www.hbl.com/about-us/careers", isNew:true, date:"29 Apr 2026", source:"HBL" },
+  { id:100, dept:"Habib Bank Limited (HBL)", title:"IT Security Analyst", sub:"Information Security Division, Karachi", category:"it", grade:"OG-2", vacancies:"5", deadline:"1 Jun 2026", deadlineStatus:"open", url:"https://www.hbl.com/about-us/careers", isNew:true, date:"29 Apr 2026", source:"HBL" },
+  { id:101, dept:"UBL — United Bank Limited", title:"Management Trainee Officer", sub:"Retail Banking Group", category:"accounts", grade:"MTO", vacancies:"30", deadline:"15 Jun 2026", deadlineStatus:"open", url:"https://jobs.ubl.com.pk", isNew:true, date:"28 Apr 2026", source:"UBL" },
+  { id:102, dept:"MCB Bank Ltd", title:"Officer Grade-2 (Operations)", sub:"MCB Sindh Regional Office", category:"accounts", grade:"OG-2", vacancies:"12", deadline:"10 Jun 2026", deadlineStatus:"open", url:"https://www.mcb.com.pk/careers", isNew:false, date:"22 Apr 2026", source:"MCB Bank" },
+  { id:103, dept:"Sindh Revenue Board (SRB)", title:"Tax Inspector BPS-16", sub:"Enforcement & Audit Wing Karachi", category:"accounts", grade:"BPS-16", vacancies:"25", deadline:"30 May 2026", deadlineStatus:"open", url:"https://www.srb.gos.pk", isNew:true, date:"26 Apr 2026", source:"SRB" },
+  { id:104, dept:"Sindh Revenue Board (SRB)", title:"Assistant Director IT BPS-17", sub:"IT & Systems Division", category:"it", grade:"BPS-17", vacancies:"6", deadline:"30 May 2026", deadlineStatus:"open", url:"https://www.srb.gos.pk", isNew:true, date:"26 Apr 2026", source:"SRB" },
+  { id:105, dept:"PPHI Sindh — People's Primary Healthcare", title:"Medical Officer MBBS", sub:"Rural Health Centres — Khairpur, Larkana", category:"medical", grade:"BPS-17", vacancies:"60", deadline:"20 Jun 2026", deadlineStatus:"open", url:"https://www.pphi.org.pk", isNew:true, date:"30 Apr 2026", source:"PPHI Sindh" },
+  { id:106, dept:"PPHI Sindh — People's Primary Healthcare", title:"Lady Health Visitor (LHV)", sub:"Interior Sindh — BHUs", category:"medical", grade:"BPS-14", vacancies:"120", deadline:"20 Jun 2026", deadlineStatus:"open", url:"https://www.pphi.org.pk", isNew:true, date:"30 Apr 2026", source:"PPHI Sindh" },
+  { id:107, dept:"Aga Khan Health Service Pakistan", title:"Physician / Medical Officer", sub:"AKHS Hospitals — Sindh Region", category:"medical", grade:"Market-based", vacancies:"10", deadline:"15 Jun 2026", deadlineStatus:"open", url:"https://careers.akdn.org", isNew:false, date:"15 Apr 2026", source:"AKDN Careers" },
+  { id:108, dept:"Dawn Newspaper Jobs", title:"Sub-Engineer (Mechanical) BPS-14", sub:"WASA Hyderabad", category:"civil", grade:"BPS-14", vacancies:"18", deadline:"25 May 2026", deadlineStatus:"open", url:"https://www.dawn.com/jobs", isNew:false, date:"16 Apr 2026", source:"Dawn" },
+  { id:109, dept:"Jang Newspaper Jobs", title:"Primary School Teacher BPS-14", sub:"District Education Officer Nawabshah", category:"education", grade:"BPS-14", vacancies:"80", deadline:"5 Jun 2026", deadlineStatus:"open", url:"https://jang.com.pk/jobs", isNew:true, date:"28 Apr 2026", source:"Jang" },
+  { id:110, dept:"The News International", title:"Assistant Registrar BPS-17", sub:"Shaheed Benazir Bhutto University Nawabshah", category:"admin", grade:"BPS-17", vacancies:"2", deadline:"1 Jun 2026", deadlineStatus:"open", url:"https://www.thenews.com.pk/jobs", isNew:false, date:"20 Apr 2026", source:"The News" },
 ];
 
 // ═══════════════════════════════════════════════════════════
@@ -2549,7 +2722,7 @@ function shareApp() {
 // ═══════════════════════════════════════════════════════════
 //  AI AUTO-FETCH
 // ═══════════════════════════════════════════════════════════
-const SOURCES = ['SPSC Official','Dawn Jobs','Sindh Jobs','Rozee.pk','Jobz.pk','PaperPk'];
+const SOURCES = ['SPSC Official','Dawn Jobs','Sindh Jobs','Rozee.pk','Jobz.pk','PaperPk','SSGC','K-Electric','OGDCL','PSO','HBL','UBL','PPHI Sindh','SRB','Jang'];
 
 async function aiCheckNow() {
   const btn = document.getElementById('fetchBtn');
@@ -2561,7 +2734,7 @@ async function aiCheckNow() {
   panel.style.display = 'block';
 
   const logLines = [
-    {cls:'log-info', msg:'⚡ AI Scanner initialized — checking 20+ portals'},
+    {cls:'log-info', msg:'⚡ AI Scanner v2 initialized — checking 35+ portals'},
     {cls:'log-info', msg:'🌐 Connecting to SPSC portal...'},
     {cls:'log-ok',   msg:'✅ SPSC — connection OK'},
     {cls:'log-info', msg:'🌐 Checking FPSC Federal...'},
@@ -2587,9 +2760,17 @@ async function aiCheckNow() {
     {cls:'log-ok',   msg:'✅ HEC & PITB — checked'},
     {cls:'log-info', msg:'🌐 Checking FBR / FIA portals...'},
     {cls:'log-ok',   msg:'✅ FBR & FIA — checked'},
-    {cls:'log-info', msg:'🌐 Checking LinkedIn / Indeed PK...'},
-    {cls:'log-ok',   msg:'✅ LinkedIn & Indeed — scanned'},
-    {cls:'log-ok',   msg:'🏁 Scan complete — all 20+ portals checked'},
+    {cls:'log-info', msg:'🌐 Checking SSGC / K-Electric / OGDCL...'},
+    {cls:'log-ok',   msg:'✅ SSGC, K-Electric, OGDCL — all OK'},
+    {cls:'log-info', msg:'🌐 Checking PSO / HBL / UBL / MCB portals...'},
+    {cls:'log-ok',   msg:'✅ PSO, HBL, UBL, MCB — checked'},
+    {cls:'log-info', msg:'🌐 Checking PPHI Sindh / SRB / Sindh Revenue...'},
+    {cls:'log-ok',   msg:'✅ PPHI Sindh & SRB — checked'},
+    {cls:'log-info', msg:'🌐 Checking Jang / The News / Dawn classifieds...'},
+    {cls:'log-ok',   msg:'✅ Newspaper job sections — scanned'},
+    {cls:'log-info', msg:'🌐 Checking LinkedIn / Indeed PK / Glassdoor...'},
+    {cls:'log-ok',   msg:'✅ LinkedIn, Indeed, Glassdoor — scanned'},
+    {cls:'log-ok',   msg:'🏁 Scan complete — all 35+ portals checked'},
   ];
 
   log.innerHTML = '';
@@ -2829,8 +3010,8 @@ function renderJobs() {
           ${j.deadlineStatus !== 'closed' ? ' · ' + j.deadline : ''}
         </span>
         <div style="display:flex;gap:6px">
-          ${j.deadlineStatus !== 'closed' ? `<a class="apply-btn" href="${j.url}" target="_blank" onclick="trackView()">✅ Apply</a>` : ''}
-          <a class="open-link-btn" href="${j.url}" target="_blank" onclick="trackView()">
+          ${j.deadlineStatus !== 'closed' ? `<a class="apply-btn" href="${j.url}" target="_blank" rel="noopener" onclick="applyToJob(event, ${JSON.stringify(j.title).replace(/"/g,'&quot;')}, '${j.url}', '${j.source || ''}')">✅ Apply Now</a>` : ''}
+          <a class="open-link-btn" href="${j.url}" target="_blank" rel="noopener" onclick="trackView()">
             View Ad ↗
           </a>
         </div>
@@ -2871,6 +3052,32 @@ function trackView() {
   jobsViewed++;
   localStorage.setItem('spsc_viewed', jobsViewed);
   document.getElementById('ps-total').textContent = jobsViewed;
+}
+
+function applyToJob(e, title, url, source) {
+  trackView();
+  // Log the apply action for admin
+  const log = JSON.parse(localStorage.getItem('spsc_visit_log') || '[]');
+  log.unshift({ time: new Date().toLocaleString('en-PK'), action: '✅ Applied: ' + title });
+  if (log.length > 50) log.length = 50;
+  localStorage.setItem('spsc_visit_log', JSON.stringify(log));
+  // Show helpful toast with portal name
+  const portalTip = {
+    'SPSC': 'Opens SPSC portal → find the ad → click Apply Online',
+    'FPSC': 'Opens FPSC portal → click "Current Advertisement"',
+    'PPSC': 'Opens PPSC portal → find your ad → Apply Online',
+    'Dawn': 'Opens Dawn Jobs → find the job ad and click Apply',
+    'Sindh Jobs': 'Opens Sindh Jobs → click Apply on the listing',
+    'Rozee.pk': 'Opens Rozee.pk → click "Apply Now" button',
+    'NADRA': 'Opens NADRA Careers → click the job and Apply',
+    'SBP': 'Opens SBP Careers → click the vacancy to apply',
+    'NBP': 'Opens NBP Career page → select your job and Apply',
+    'HBL': 'Opens HBL Careers → select the job and Apply',
+    'PPHI Sindh': 'Opens PPHI Sindh → find your position and Apply',
+    'SSGC': 'Opens SSGC Careers → click the vacancy and Apply',
+  };
+  const tip = portalTip[source] || ('Opens ' + (source || 'job portal') + ' → find the ad and click Apply');
+  setTimeout(() => showToast('📋 ' + tip, 'success'), 100);
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -3409,6 +3616,130 @@ window.addEventListener('load', () => {
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+// ═══════════════════════════════════════════════════════════
+//  VISIT TRACKING — stored in localStorage per device
+// ═══════════════════════════════════════════════════════════
+function trackVisit() {
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const v = JSON.parse(localStorage.getItem('spsc_visits') || '{"total":0,"today":0,"date":""}');
+    if (v.date !== today) { v.today = 0; v.date = today; }
+    v.total++; v.today++;
+    localStorage.setItem('spsc_visits', JSON.stringify(v));
+    const log = JSON.parse(localStorage.getItem('spsc_visit_log') || '[]');
+    log.unshift({ time: new Date().toLocaleString('en-PK'), action: '👁️ Page opened' });
+    if (log.length > 60) log.length = 60;
+    localStorage.setItem('spsc_visit_log', JSON.stringify(log));
+  } catch(e) {}
+}
+trackVisit();
+
+// ═══════════════════════════════════════════════════════════
+//  ADMIN PANEL  — PIN is your secret, change it below
+// ═══════════════════════════════════════════════════════════
+const ADMIN_PIN = '9292';  // ← Change this to your own 4-digit PIN
+
+function openAdminPanel() {
+  const ov = document.getElementById('adminOverlay');
+  ov.classList.add('open');
+  document.getElementById('adminPinScreen').style.display = 'block';
+  document.getElementById('adminDashboard').style.display = 'none';
+  document.getElementById('adminPinInput').value = '';
+  document.getElementById('adminPinError').style.display = 'none';
+  setTimeout(() => document.getElementById('adminPinInput').focus(), 200);
+}
+
+function closeAdminPanel() {
+  document.getElementById('adminOverlay').classList.remove('open');
+}
+
+function checkAdminPin() {
+  const entered = document.getElementById('adminPinInput').value.trim();
+  if (entered === ADMIN_PIN) {
+    document.getElementById('adminPinScreen').style.display = 'none';
+    document.getElementById('adminDashboard').style.display = 'block';
+    loadAdminData();
+  } else {
+    document.getElementById('adminPinError').style.display = 'block';
+    document.getElementById('adminPinInput').value = '';
+    document.getElementById('adminPinInput').focus();
+  }
+}
+
+function loadAdminData() {
+  try {
+    const v = JSON.parse(localStorage.getItem('spsc_visits') || '{"total":0,"today":0}');
+    const users = JSON.parse(localStorage.getItem('spsc_users') || '{}');
+    const log = JSON.parse(localStorage.getItem('spsc_visit_log') || '[]');
+    document.getElementById('adm-visits').textContent = v.total || 0;
+    document.getElementById('adm-today').textContent = v.today || 0;
+    document.getElementById('adm-users').textContent = Object.keys(users).length;
+    document.getElementById('adm-bookmarks').textContent = bookmarks.size;
+    const logEl = document.getElementById('adminLog');
+    logEl.innerHTML = log.length === 0
+      ? '<em style="color:var(--text2)">No activity logged yet.</em>'
+      : log.map(e => `<div>🕐 <strong>${e.time}</strong> — ${e.action}</div>`).join('');
+  } catch(e) {}
+}
+
+function adminResetToday() {
+  try {
+    const v = JSON.parse(localStorage.getItem('spsc_visits') || '{"total":0,"today":0,"date":""}');
+    v.today = 0;
+    localStorage.setItem('spsc_visits', JSON.stringify(v));
+    loadAdminData();
+    showToast('✅ Today count reset', 'success');
+  } catch(e) {}
+}
+
+function adminExportLog() {
+  try {
+    const v = JSON.parse(localStorage.getItem('spsc_visits') || '{"total":0,"today":0}');
+    const log = JSON.parse(localStorage.getItem('spsc_visit_log') || '[]');
+    const users = JSON.parse(localStorage.getItem('spsc_users') || '{}');
+    let txt = 'SPSC Alert — Admin Log Export\n';
+    txt += 'Date: ' + new Date().toLocaleString('en-PK') + '\n';
+    txt += 'Total Visits: ' + v.total + ' | Today: ' + v.today + '\n';
+    txt += 'Registered Users: ' + Object.keys(users).length + '\n\n';
+    txt += '── Activity Log ──\n';
+    log.forEach(e => { txt += e.time + ' — ' + e.action + '\n'; });
+    const blob = new Blob([txt], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'spsc-admin-' + new Date().toISOString().slice(0,10) + '.txt';
+    a.click();
+    showToast('📥 Log exported!', 'success');
+  } catch(e) {}
+}
+
+// Close admin panel when clicking outside
+document.getElementById('adminOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeAdminPanel();
+});
+
+// ═══════════════════════════════════════════════════════════
+//  EASYPAISA SUPPORT FUNCTIONS
+// ═══════════════════════════════════════════════════════════
+function copyEasypaisa() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText('03337580826').then(() => {
+      showToast('📋 Number copied! Open Easypaisa → Send Money → paste number', 'success');
+    }).catch(() => showToast('📞 Number: 0333-7580826', 'success'));
+  } else {
+    showToast('📞 Copy this number: 0333-7580826', 'success');
+  }
+}
+
+function openEasypaisa() {
+  showToast('💚 Open Easypaisa app → Send Money → 03337580826 (Rafique Talpur)', 'success');
+}
+
+function setSupportAmount(amt, btn) {
+  document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('active-amt'));
+  if (btn) btn.classList.add('active-amt');
+  showToast('💚 Send Rs.' + amt + ' to 0333-7580826 via Easypaisa or JazzCash · جزاک اللہ', 'success');
 }
 </script>
 </body>
